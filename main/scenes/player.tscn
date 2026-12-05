@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://b68ap04qke6sy"]
+
+[ext_resource type="Script" uid="uid://osytg2fam2ww" path="res://scripts/player.gd" id="1_3vyb7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iou73"]
+
+[node name="Player" type="CharacterBody2D" unique_id=2085834919]
+script = ExtResource("1_3vyb7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1364533959]
+shape = SubResource("RectangleShape2D_iou73")
+
+[node name="ColorRect" type="ColorRect" parent="CollisionShape2D" unique_id=615300384]
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 8.0
+offset_bottom = 8.0
+color = Color(1, 0.18, 0.18, 1)

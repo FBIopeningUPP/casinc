@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://cr0h7gm82rywt"]
+
+[ext_resource type="PackedScene" uid="uid://b68ap04qke6sy" path="res://scenes/player.tscn" id="1_eswjx"]
+
+[node name="CasinoLobby" type="Node2D" unique_id=668306030]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=331844139]
+offset_right = 320.0
+offset_bottom = 180.0
+color = Color(0.46502995, 0.7751062, 0.8954356, 1)
+
+[node name="Player" parent="." unique_id=2085834919 instance=ExtResource("1_eswjx")]
+position = Vector2(148, 62)
