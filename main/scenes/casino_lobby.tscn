@@ -1,8 +1,13 @@
 [gd_scene format=3 uid="uid://cr0h7gm82rywt"]
 
 [ext_resource type="PackedScene" uid="uid://b68ap04qke6sy" path="res://scenes/player.tscn" id="1_eswjx"]
+[ext_resource type="Script" uid="uid://dvjg75nhnwpsw" path="res://scripts/casio_lobby.gd" id="1_mxlco"]
+[ext_resource type="Script" uid="uid://cx61ndrdeidfc" path="res://scripts/interactable.gd" id="2_mfiwv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iou73"]
 
 [node name="CasinoLobby" type="Node2D" unique_id=668306030]
+script = ExtResource("1_mxlco")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=331844139]
 offset_right = 320.0
@@ -11,3 +16,29 @@ color = Color(0.46502995, 0.7751062, 0.8954356, 1)
 
 [node name="Player" parent="." unique_id=2085834919 instance=ExtResource("1_eswjx")]
 position = Vector2(148, 62)
+
+[node name="Interactable" type="Area2D" parent="." unique_id=880675649]
+position = Vector2(220, 90)
+script = ExtResource("2_mfiwv")
+metadata/_custom_type_script = "uid://cx61ndrdeidfc"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactable" unique_id=1428234174]
+shape = SubResource("RectangleShape2D_iou73")
+
+[node name="ColorRect" type="ColorRect" parent="Interactable" unique_id=1019673115]
+offset_right = 16.0
+offset_bottom = 16.0
+color = Color(0.8969955, 0.6329834, 0.9820245, 1)
+
+[node name="UILayer" type="CanvasLayer" parent="." unique_id=1347895631]
+
+[node name="InteractionPrompt" type="Label" parent="UILayer" unique_id=1697167853]
+visible = false
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -23.0
+grow_horizontal = 2
+grow_vertical = 0
+horizontal_alignment = 1
