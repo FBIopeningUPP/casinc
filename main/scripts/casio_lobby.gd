@@ -3,12 +3,15 @@ extends Node2D
 @onready var interactable: Interactable = $Interactable
 @onready var player: CharacterBody2D = $Player
 @onready var interaction_prompt: Label = $UILayer/InteractionPrompt
+@onready var balance_label: Label = $UILayer/BalanceLabel
 
 func _ready() -> void:
 	interactable.interacted.connect(_on_interactable_interacted)
 	player.interactable_entered.connect(_on_interactable_entered)
 	player.interactable_exited.connect(_on_interactable_exited)
-
+	_on_balance_changed(EconomyManager.balance)
+	EconomyManager.balance_changed.connect(_on_balance_changed)
+	
 func _on_interactable_interacted() -> void:
 	print("Interacted")
 
@@ -18,3 +21,6 @@ func _on_interactable_entered(prompt_text: String) -> void:
 
 func _on_interactable_exited() -> void:
 	interaction_prompt.hide()
+
+func _on_balance_changed(new_balance: int) -> void:
+	balance_label.text = "CHP: %d" % new_balance

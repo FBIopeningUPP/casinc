@@ -42,3 +42,8 @@ offset_top = -23.0
 grow_horizontal = 2
 grow_vertical = 0
 horizontal_alignment = 1
+
+[node name="BalanceLabel" type="Label" parent="UILayer" unique_id=1476337024]
+offset_right = 40.0
+offset_bottom = 23.0
+pivot_offset = Vector2(8, 6)

@@ -11,9 +11,13 @@ config_version=5
 [application]
 
 config/name="main"
-run/main_scene="uid://cr0h7gm82rywt"
+run/main_scene="uid://dgdxpx2ssluu1"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
+
+[autoload]
+
+EconomyManager="*uid://4wm03le5q1el"
 
 [display]
 
