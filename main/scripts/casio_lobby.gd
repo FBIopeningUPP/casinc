@@ -1,5 +1,8 @@
 extends Node2D
 
+const SLOTS_SCENE: PackedScene = preload("res://scenes/slots_game.tscn")
+
+@onready var ui_layer: CanvasLayer = $UILayer
 @onready var interactable: Interactable = $Interactable
 @onready var player: CharacterBody2D = $Player
 @onready var interaction_prompt: Label = $UILayer/InteractionPrompt
@@ -13,7 +16,8 @@ func _ready() -> void:
 	EconomyManager.balance_changed.connect(_on_balance_changed)
 	
 func _on_interactable_interacted() -> void:
-	print("Interacted")
+	var slots: Control = SLOTS_SCENE.instantiate()
+	ui_layer.add_child(slots)
 
 func _on_interactable_entered(prompt_text: String) -> void:
 	interaction_prompt.text = prompt_text

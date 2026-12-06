@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://cot1cmqgjygrf"]
+
+[node name="SlotsGame" type="Control" unique_id=242094263]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=134848548]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.032408938, 0.8640911, 0.82272714, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ColorRect" unique_id=833000310]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TitleLabel" type="Label" parent="ColorRect/VBoxContainer" unique_id=113899286]
+layout_mode = 2
+text = "SLOTS"
+
+[node name="Reels" type="HBoxContainer" parent="ColorRect/VBoxContainer" unique_id=2121801535]
+layout_mode = 2
+
+[node name="Reel1" type="Label" parent="ColorRect/VBoxContainer/Reels" unique_id=1128696445]
+layout_mode = 2
+text = "?"
+
+[node name="Reel2" type="Label" parent="ColorRect/VBoxContainer/Reels" unique_id=2074033979]
+layout_mode = 2
+text = "?"
+
+[node name="Reel3" type="Label" parent="ColorRect/VBoxContainer/Reels" unique_id=156866031]
+layout_mode = 2
+text = "?"
+
+[node name="ResultLabel" type="Label" parent="ColorRect/VBoxContainer" unique_id=888635741]
+layout_mode = 2
+text = "Bet: 50 CHP"
+
+[node name="SpinButton" type="Button" parent="ColorRect/VBoxContainer" unique_id=1016088703]
+layout_mode = 2
+text = "Spin (50 CHP)"
+
+[node name="CloseButton" type="Button" parent="ColorRect/VBoxContainer" unique_id=778263332]
+layout_mode = 2
+text = "Close"
