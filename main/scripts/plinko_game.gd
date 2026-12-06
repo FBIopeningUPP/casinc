@@ -11,9 +11,23 @@ const PAYOUTS: Array[int] = [150, 75, 25, 10, 25, 75, 150]
 @onready var close_button: Button = $ColorRect/Buttons/CloseButton
 
 func _ready() -> void:
+	drop_button.pressed.connect(_on_drop_pressed)
 	close_button.pressed.connect(_on_close_pressed)
+	_build_walls()
 	_build_pegs()
 	_build_buckets()
+
+
+func _build_walls() -> void:
+	for x_pos in [72.0, 448.0]:
+		var wall := StaticBody2D.new()
+		wall.position = Vector2(x_pos, 235.0)
+		var shape := CollisionShape2D.new()
+		var rect := RectangleShape2D.new()
+		rect.size = Vector2(12, 310)
+		shape.shape = rect
+		wall.add_child(shape)
+		board.add_child(wall)
 
 func _build_pegs() -> void:
 	var rows := 6
@@ -23,7 +37,7 @@ func _build_pegs() -> void:
 	
 	for row in range(rows):
 		var count := 3 + row
-		var start_x := 260 - ((count - 1) * col_gap) / 2
+		var start_x := 260.0 - ((count - 1) * col_gap) / 2.0
 		for col in range(count):
 			var peg := StaticBody2D.new()
 			peg.position = Vector2(start_x + col * col_gap, start_y + row * row_gap)
@@ -43,7 +57,7 @@ func _build_pegs() -> void:
 
 func _build_buckets() -> void:
 	var gap := 48
-	var start_x := 260 - ((PAYOUTS.size() - 1) * gap) / 2
+	var start_x := 260.0 - ((PAYOUTS.size() - 1) * gap) / 2.0
 	for i in range(PAYOUTS.size()):
 		var payout := PAYOUTS[i]
 		var bucket := Area2D.new()
@@ -58,16 +72,41 @@ func _build_buckets() -> void:
 		var bg := ColorRect.new()
 		bg.size = Vector2(42, 24)
 		bg.position = Vector2(-21, -12)
-		bg.color = Color(0.2, 0.35, 0.25, 1)
+		if payout >= 150:
+			bg.color = Color(0.75, 0.2, 0.2, 1)
+		elif payout >= 75:
+			bg.color = Color(0.75, 0.45, 0.15, 1)
+		elif payout >= 25:
+			bg.color = Color(0.2, 0.45, 0.3, 1)
+		else:
+			bg.color = Color(0.2, 0.25, 0.35, 1)
 		bucket.add_child(bg)
-		
-		var ibl := Label.new()
-		ibl.text = str(payout)
-		ibl.position = Vector2(-18, -14)
-		ibl.add_theme_font_size_override("font_size", 18)
-		bucket.add_child(ibl)
-		bucket.board_entered.connect(_on_bucket_entered.bind(payout))
+
+		var lbl := Label.new()
+		lbl.text = str(payout)
+		lbl.size = Vector2(42, 24)
+		lbl.position = Vector2(-21, -12)
+		lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		lbl.add_theme_font_size_override("font_size", 18)
+		bucket.add_child(lbl)
+		bucket.body_entered.connect(_on_bucket_entered.bind(payout))
 		board.add_child(bucket)
+
+		if i < PAYOUTS.size() - 1:
+			var divider := StaticBody2D.new()
+			divider.position = Vector2(start_x + i * gap + gap / 2.0, 365.0)
+			var d_shape := CollisionShape2D.new()
+			var d_rect := RectangleShape2D.new()
+			d_rect.size = Vector2(6, 28)
+			d_shape.shape = d_rect
+			divider.add_child(d_shape)
+			var d_vis := ColorRect.new()
+			d_vis.size = Vector2(4, 28)
+			d_vis.position = Vector2(-2, -14)
+			d_vis.color = Color(0.6, 0.65, 0.75, 1)
+			divider.add_child(d_vis)
+			board.add_child(divider)
 
 func _on_bucket_entered(body: Node2D, payout: int) -> void:
 	body.queue_free()

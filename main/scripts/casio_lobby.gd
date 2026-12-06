@@ -4,12 +4,14 @@ const SLOTS_SCENE: PackedScene = preload("res://scenes/slots_game.tscn")
 const BLACKJACK_SCENE: PackedScene = preload("res://scenes/blackjack_game.tscn")
 const ROULETTE_SCENE: PackedScene = preload("res://scenes/roulette_game.tscn")
 const DICE_SCENE: PackedScene = preload("res://scenes/dice_game.tscn")
+const PLINKO_SCENE: PackedScene = preload("res://scenes/plinko_game.tscn")
 
 @onready var ui_layer: CanvasLayer = $UILayer
 @onready var interactable: Interactable = $Interactable
 @onready var blackjack_interactable: Interactable = $BlackJackInteractable
 @onready var roulette_interactable: Interactable = $RouletteInteractable
 @onready var dice_interactable: Interactable = $DiceInteractable
+@onready var plinko_interactable: Interactable = $PlinkoInteractable
 @onready var player: CharacterBody2D = $Player
 @onready var interaction_prompt: Label = $UILayer/InteractionPrompt
 @onready var balance_label: Label = $UILayer/BalanceLabel
@@ -19,6 +21,7 @@ func _ready() -> void:
 	blackjack_interactable.interacted.connect(_on_blackjack_interacted)
 	roulette_interactable.interacted.connect(func(): _open_game(ROULETTE_SCENE))
 	dice_interactable.interacted.connect(func(): _open_game(DICE_SCENE))
+	plinko_interactable.interacted.connect(func(): _open_game(PLINKO_SCENE))
 	player.interactable_entered.connect(_on_interactable_entered)
 	player.interactable_exited.connect(_on_interactable_exited)
 	_on_balance_changed(EconomyManager.balance)
