@@ -12,12 +12,15 @@ script = ExtResource("1_3vyb7")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1364533959]
 shape = SubResource("RectangleShape2D_iou73")
 
-[node name="ColorRect" type="ColorRect" parent="CollisionShape2D" unique_id=615300384]
+[node name="ColorRect" type="ColorRect" parent="." unique_id=615300384]
 offset_left = -8.0
 offset_top = -8.0
 offset_right = 8.0
 offset_bottom = 8.0
 color = Color(1, 0.18, 0.18, 1)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1894512345]
+zoom = Vector2(3, 3)
 
 [node name="InteractionDetector" type="Area2D" parent="." unique_id=1256520065]
 

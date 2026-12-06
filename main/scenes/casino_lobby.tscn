@@ -11,9 +11,9 @@
 script = ExtResource("1_mxlco")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=331844139]
-offset_right = 320.0
-offset_bottom = 180.0
-color = Color(0.46502995, 0.7751062, 0.8954356, 1)
+offset_right = 640.0
+offset_bottom = 360.0
+color = Color(0.14, 0.1, 0.08, 1)
 
 [node name="Player" parent="." unique_id=2085834919 instance=ExtResource("1_eswjx")]
 position = Vector2(148, 62)
@@ -39,16 +39,17 @@ anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -23.0
+offset_top = -70.0
+offset_bottom = -20.0
 grow_horizontal = 2
 grow_vertical = 0
 horizontal_alignment = 1
 
 [node name="BalanceLabel" type="Label" parent="UILayer" unique_id=1476337024]
-offset_left = 8.0
-offset_top = 6.0
-offset_right = 80.0
-offset_bottom = 29.0
+offset_left = 24.0
+offset_top = 18.0
+offset_right = 300.0
+offset_bottom = 64.0
 
 [node name="BlackJackInteractable" parent="." unique_id=1584717058 instance=ExtResource("4_v4j2u")]
 position = Vector2(100, 90)

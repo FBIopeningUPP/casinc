@@ -40,8 +40,19 @@ func _on_balance_changed(new_balance: int) -> void:
 func _on_blackjack_interacted() -> void:
 	_open_game(BLACKJACK_SCENE)
 
+var is_game_open: bool = false
+
+
 func _open_game(game_scene: PackedScene) -> void:
+	if is_game_open:
+		return
+	is_game_open = true
 	player.set_physics_process(false)
+	player.set_process_unhandled_input(false)
 	var game: Control = game_scene.instantiate()
-	game.closed.connect(func(): player.set_physics_process(true))
+	game.closed.connect(func():
+		is_game_open = false
+		player.set_physics_process(true)
+		player.set_process_unhandled_input(true)
+	)
 	ui_layer.add_child(game)

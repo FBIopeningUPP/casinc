@@ -26,7 +26,7 @@ func _roll(choice: String) -> void:
 		EconomyManager.add_chips(BET_AMOUNT * 2)
 		result_label.text = "You win! +%d CHP" % (BET_AMOUNT * 2)
 	else:
-		result_label.texxt = "You lose!"
+		result_label.text = "You lose!"
 
 func _on_close_pressed() -> void:
 	closed.emit()
