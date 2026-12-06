@@ -1,0 +1,105 @@
+extends Control
+
+signal closed
+
+const BET_AMOUNT: int = 50
+const PAYOUTS: Array[int] = [150, 75, 25, 10, 25, 75, 150]
+
+@onready var result_label: Label = $ColorRect/ResultLabel
+@onready var board: Node2D = $ColorRect/Board
+@onready var drop_button: Button = $ColorRect/Buttons/DropButton
+@onready var close_button: Button = $ColorRect/Buttons/CloseButton
+
+func _ready() -> void:
+	close_button.pressed.connect(_on_close_pressed)
+	_build_pegs()
+	_build_buckets()
+
+func _build_pegs() -> void:
+	var rows := 6
+	var start_y := 120
+	var row_gap := 40
+	var col_gap := 44
+	
+	for row in range(rows):
+		var count := 3 + row
+		var start_x := 260 - ((count - 1) * col_gap) / 2
+		for col in range(count):
+			var peg := StaticBody2D.new()
+			peg.position = Vector2(start_x + col * col_gap, start_y + row * row_gap)
+			
+			var shape := CollisionShape2D.new()
+			var circle := CircleShape2D.new()
+			circle.radius = 5
+			shape.shape = circle
+			peg.add_child(shape)
+			
+			var dot := ColorRect.new()
+			dot.size = Vector2(8, 8)
+			dot.position = Vector2(-4, -4)
+			peg.add_child(dot)
+			
+			board.add_child(peg) 
+
+func _build_buckets() -> void:
+	var gap := 48
+	var start_x := 260 - ((PAYOUTS.size() - 1) * gap) / 2
+	for i in range(PAYOUTS.size()):
+		var payout := PAYOUTS[i]
+		var bucket := Area2D.new()
+		bucket.position = Vector2(start_x + i * gap, 365)
+		
+		var shape := CollisionShape2D.new()
+		var rect := RectangleShape2D.new()
+		rect.size = Vector2(42, 24)
+		shape.shape = rect
+		bucket.add_child(shape)
+		
+		var bg := ColorRect.new()
+		bg.size = Vector2(42, 24)
+		bg.position = Vector2(-21, -12)
+		bg.color = Color(0.2, 0.35, 0.25, 1)
+		bucket.add_child(bg)
+		
+		var ibl := Label.new()
+		ibl.text = str(payout)
+		ibl.position = Vector2(-18, -14)
+		ibl.add_theme_font_size_override("font_size", 18)
+		bucket.add_child(ibl)
+		bucket.board_entered.connect(_on_bucket_entered.bind(payout))
+		board.add_child(bucket)
+
+func _on_bucket_entered(body: Node2D, payout: int) -> void:
+	body.queue_free()
+	EconomyManager.add_chips(payout)
+	result_label.text = "Won +%d CHP!" % payout
+
+func _on_drop_pressed() -> void:
+	if not EconomyManager.spend_chips(BET_AMOUNT):
+		result_label.text = "NOT ENOUGH CHP"
+		return
+	
+	var ball := RigidBody2D.new()
+	ball.position = Vector2(260 + randf_range(-10, 10), 85)
+	var mat := PhysicsMaterial.new()
+	mat.bounce = .45
+	mat.friction = .1
+	ball.physics_material_override = mat
+	
+	var shape := CollisionShape2D.new()
+	var circle := CircleShape2D.new()
+	circle.radius = 8
+	shape.shape = circle
+	ball.add_child(shape)
+	
+	var dot := ColorRect.new()
+	dot.size = Vector2(12, 12)
+	dot.position = Vector2(-6, -6)
+	dot.color = Color(1, 0.8, 0.2, 1)
+	ball.add_child(dot)
+	
+	board.add_child(ball)
+
+func _on_close_pressed() -> void:
+	closed.emit()
+	queue_free()

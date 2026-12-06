@@ -24,16 +24,13 @@ EconomyManager="*uid://4wm03le5q1el"
 window/size/viewport_width=1920
 window/size/viewport_height=1080
 window/size/mode=2
+window/size/window_width_override=1920
+window/size/window_height_override=1080
 window/stretch/mode="canvas_items"
-window/stretch/aspect="keep"
 
 [editor_plugins]
 
 enabled=PackedStringArray("res://addons/godot_super-wakatime/plugin.cfg")
-
-[gui]
-
-theme/custom="res://ui_theme.tres"
 
 [input]
 
