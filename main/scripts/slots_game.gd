@@ -8,8 +8,8 @@ const SYMBOLS: Array[String] = ["7", "BAR", "CHERRY", "BELL", "GEM"]
 @onready var reel_2: Label = $ColorRect/VBoxContainer/Reels/Reel2
 @onready var reel_3: Label = $ColorRect/VBoxContainer/Reels/Reel3
 @onready var result_label: Label = $ColorRect/VBoxContainer/ResultLabel
-@onready var spin_button: Label = $ColorRect/VBoxContainer/SpinButton
-@onready var close_button: Label = $ColorRect/VBoxContainer/CloseButton
+@onready var spin_button: Button = $ColorRect/VBoxContainer/SpinButton
+@onready var close_button: Button = $ColorRect/VBoxContainer/CloseButton
 
 func _ready() -> void:
 	spin_button.pressed.connect(_on_spin_pressed)

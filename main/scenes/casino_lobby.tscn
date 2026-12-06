@@ -45,9 +45,10 @@ grow_vertical = 0
 horizontal_alignment = 1
 
 [node name="BalanceLabel" type="Label" parent="UILayer" unique_id=1476337024]
-offset_right = 40.0
-offset_bottom = 23.0
-pivot_offset = Vector2(8, 6)
+offset_left = 8.0
+offset_top = 6.0
+offset_right = 80.0
+offset_bottom = 29.0
 
 [node name="BlackJackInteractable" parent="." unique_id=1584717058 instance=ExtResource("4_v4j2u")]
 position = Vector2(100, 90)
@@ -55,3 +56,20 @@ position = Vector2(100, 90)
 [node name="ColorRect" type="ColorRect" parent="BlackJackInteractable" unique_id=245072580]
 offset_right = 16.0
 offset_bottom = 16.0
+color = Color(0.2, 0.8, 0.35, 1)
+
+[node name="RouletteInteractable" parent="." unique_id=1584717059 instance=ExtResource("4_v4j2u")]
+position = Vector2(160, 140)
+
+[node name="ColorRect" type="ColorRect" parent="RouletteInteractable" unique_id=245072581]
+offset_right = 16.0
+offset_bottom = 16.0
+color = Color(0.9, 0.2, 0.2, 1)
+
+[node name="DiceInteractable" parent="." unique_id=1584717060 instance=ExtResource("4_v4j2u")]
+position = Vector2(260, 140)
+
+[node name="ColorRect" type="ColorRect" parent="DiceInteractable" unique_id=245072582]
+offset_right = 16.0
+offset_bottom = 16.0
+color = Color(0.95, 0.85, 0.2, 1)

@@ -2,10 +2,14 @@ extends Node2D
 
 const SLOTS_SCENE: PackedScene = preload("res://scenes/slots_game.tscn")
 const BLACKJACK_SCENE: PackedScene = preload("res://scenes/blackjack_game.tscn")
+const ROULETTE_SCENE: PackedScene = preload("res://scenes/roulette_game.tscn")
+const DICE_SCENE: PackedScene = preload("res://scenes/dice_game.tscn")
 
 @onready var ui_layer: CanvasLayer = $UILayer
 @onready var interactable: Interactable = $Interactable
 @onready var blackjack_interactable: Interactable = $BlackJackInteractable
+@onready var roulette_interactable: Interactable = $RouletteInteractable
+@onready var dice_interactable: Interactable = $DiceInteractable
 @onready var player: CharacterBody2D = $Player
 @onready var interaction_prompt: Label = $UILayer/InteractionPrompt
 @onready var balance_label: Label = $UILayer/BalanceLabel
@@ -13,14 +17,15 @@ const BLACKJACK_SCENE: PackedScene = preload("res://scenes/blackjack_game.tscn")
 func _ready() -> void:
 	interactable.interacted.connect(_on_interactable_interacted)
 	blackjack_interactable.interacted.connect(_on_blackjack_interacted)
+	roulette_interactable.interacted.connect(func(): _open_game(ROULETTE_SCENE))
+	dice_interactable.interacted.connect(func(): _open_game(DICE_SCENE))
 	player.interactable_entered.connect(_on_interactable_entered)
 	player.interactable_exited.connect(_on_interactable_exited)
 	_on_balance_changed(EconomyManager.balance)
 	EconomyManager.balance_changed.connect(_on_balance_changed)
 	
 func _on_interactable_interacted() -> void:
-	var slots: Control = SLOTS_SCENE.instantiate()
-	ui_layer.add_child(slots)
+	_open_game(SLOTS_SCENE)
 
 func _on_interactable_entered(prompt_text: String) -> void:
 	interaction_prompt.text = prompt_text
@@ -33,5 +38,10 @@ func _on_balance_changed(new_balance: int) -> void:
 	balance_label.text = "CHP: %d" % new_balance
 
 func _on_blackjack_interacted() -> void:
-	var bj: Control = BLACKJACK_SCENE.instantiate()
-	ui_layer.add_child(bj)
+	_open_game(BLACKJACK_SCENE)
+
+func _open_game(game_scene: PackedScene) -> void:
+	player.set_physics_process(false)
+	var game: Control = game_scene.instantiate()
+	game.closed.connect(func(): player.set_physics_process(true))
+	ui_layer.add_child(game)
