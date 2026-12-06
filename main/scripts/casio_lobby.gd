@@ -1,15 +1,18 @@
 extends Node2D
 
 const SLOTS_SCENE: PackedScene = preload("res://scenes/slots_game.tscn")
+const BLACKJACK_SCENE: PackedScene = preload("res://scenes/blackjack_game.tscn")
 
 @onready var ui_layer: CanvasLayer = $UILayer
 @onready var interactable: Interactable = $Interactable
+@onready var blackjack_interactable: Interactable = $BlackJackInteractable
 @onready var player: CharacterBody2D = $Player
 @onready var interaction_prompt: Label = $UILayer/InteractionPrompt
 @onready var balance_label: Label = $UILayer/BalanceLabel
 
 func _ready() -> void:
 	interactable.interacted.connect(_on_interactable_interacted)
+	blackjack_interactable.interacted.connect(_on_blackjack_interacted)
 	player.interactable_entered.connect(_on_interactable_entered)
 	player.interactable_exited.connect(_on_interactable_exited)
 	_on_balance_changed(EconomyManager.balance)
@@ -28,3 +31,7 @@ func _on_interactable_exited() -> void:
 
 func _on_balance_changed(new_balance: int) -> void:
 	balance_label.text = "CHP: %d" % new_balance
+
+func _on_blackjack_interacted() -> void:
+	var bj: Control = BLACKJACK_SCENE.instantiate()
+	ui_layer.add_child(bj)

@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://b68ap04qke6sy" path="res://scenes/player.tscn" id="1_eswjx"]
 [ext_resource type="Script" uid="uid://dvjg75nhnwpsw" path="res://scripts/casio_lobby.gd" id="1_mxlco"]
 [ext_resource type="Script" uid="uid://cx61ndrdeidfc" path="res://scripts/interactable.gd" id="2_mfiwv"]
+[ext_resource type="PackedScene" uid="uid://ltrildoolivy" path="res://scenes/interactable.tscn" id="4_v4j2u"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_iou73"]
 
@@ -47,3 +48,10 @@ horizontal_alignment = 1
 offset_right = 40.0
 offset_bottom = 23.0
 pivot_offset = Vector2(8, 6)
+
+[node name="BlackJackInteractable" parent="." unique_id=1584717058 instance=ExtResource("4_v4j2u")]
+position = Vector2(100, 90)
+
+[node name="ColorRect" type="ColorRect" parent="BlackJackInteractable" unique_id=245072580]
+offset_right = 16.0
+offset_bottom = 16.0
