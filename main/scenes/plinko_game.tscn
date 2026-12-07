@@ -56,8 +56,8 @@ offset_right = -16.0
 offset_bottom = -12.0
 grow_horizontal = 2
 grow_vertical = 0
-alignment = 1
 theme_override_constants/separation = 16
+alignment = 1
 
 [node name="DropButton" type="Button" parent="ColorRect/Buttons" unique_id=500581701]
 layout_mode = 2
