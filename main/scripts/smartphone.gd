@@ -2,6 +2,7 @@ extends Control
 
 const WALLET_SCENE: PackedScene = preload("res://scenes/phone/wallet_app.tscn")
 const CRYPTO_SCENE: PackedScene = preload("res://scenes/phone/crypto_app.tscn")
+const CONVERTER_SCENE: PackedScene = preload("res://scenes/phone/converter_app.tscn")
 
 @onready var title_label: Label = $PhoneBody/Layout/TopBar/TitleLabel
 @onready var back_button: Button = $PhoneBody/Layout/TopBar/BackButton
@@ -17,7 +18,7 @@ func _ready() -> void:
 	back_button.pressed.connect(_show_home)
 	wallet_button.pressed.connect(func(): _open_app("Wallet", WALLET_SCENE))
 	crypto_button.pressed.connect(func(): _open_app("Crypto", CRYPTO_SCENE))
-	converter_button.pressed.connect(func(): _open_placeholder("Converter"))
+	converter_button.pressed.connect(func(): _open_app("Converter", CONVERTER_SCENE))
 	settings_button.pressed.connect(func(): _open_placeholder("Settings"))
 	_show_home()
 
