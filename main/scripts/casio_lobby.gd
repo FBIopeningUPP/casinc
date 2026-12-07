@@ -15,6 +15,7 @@ const PLINKO_SCENE: PackedScene = preload("res://scenes/plinko_game.tscn")
 @onready var player: CharacterBody2D = $Player
 @onready var interaction_prompt: Label = $UILayer/InteractionPrompt
 @onready var balance_label: Label = $UILayer/BalanceLabel
+@onready var smartphone: Control = $UILayer/Smartphone
 
 func _ready() -> void:
 	interactable.interacted.connect(_on_interactable_interacted)
@@ -45,11 +46,15 @@ func _on_blackjack_interacted() -> void:
 
 var is_game_open: bool = false
 
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("toggle_phone") and not is_game_open:
+		smartphone.visible = not smartphone.visible
 
 func _open_game(game_scene: PackedScene) -> void:
 	if is_game_open:
 		return
 	is_game_open = true
+	smartphone.hide()
 	player.set_physics_process(false)
 	player.set_process_unhandled_input(false)
 	var game: Control = game_scene.instantiate()
