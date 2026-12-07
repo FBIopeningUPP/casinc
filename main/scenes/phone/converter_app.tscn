@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/phone/converter_app.gd" id="1_conv"]
+
+[node name="ConverterApp" type="VBoxContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 10
+script = ExtResource("1_conv")
+
+[node name="AmountInput" type="LineEdit" parent="."]
+layout_mode = 2
+text = "100"
+placeholder_text = "Amount"
+
+[node name="CurrencyRow" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="FromOption" type="OptionButton" parent="CurrencyRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ToOption" type="OptionButton" parent="CurrencyRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ConvertButton" type="Button" parent="."]
+layout_mode = 2
+text = "Convert"
+
+[node name="ResultLabel" type="Label" parent="."]
+layout_mode = 2
+text = "Result: --"
+autowrap_mode = 3

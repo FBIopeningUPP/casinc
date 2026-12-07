@@ -1,0 +1,34 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/phone/profile_app.gd" id="1_prof"]
+
+[node name="ProfileApp" type="VBoxContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 10
+script = ExtResource("1_prof")
+
+[node name="LevelLabel" type="Label" parent="."]
+layout_mode = 2
+text = "Level 1"
+
+[node name="XpLabel" type="Label" parent="."]
+layout_mode = 2
+text = "XP: 0 / 100"
+
+[node name="StatsLabel" type="Label" parent="."]
+layout_mode = 2
+text = "Games Played: 0"
+autowrap_mode = 3
+
+[node name="AchievementsTitle" type="Label" parent="."]
+layout_mode = 2
+text = "Achievements"
+
+[node name="AchievementsList" type="VBoxContainer" parent="."]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 6

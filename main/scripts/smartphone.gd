@@ -1,4 +1,8 @@
 extends Control
+
+const WALLET_SCENE: PackedScene = preload("res://scenes/phone/wallet_app.tscn")
+const CRYPTO_SCENE: PackedScene = preload("res://scenes/phone/crypto_app.tscn")
+
 @onready var title_label: Label = $PhoneBody/Layout/TopBar/TitleLabel
 @onready var back_button: Button = $PhoneBody/Layout/TopBar/BackButton
 @onready var home_grid: GridContainer = $PhoneBody/Layout/HomeGrid
@@ -11,8 +15,8 @@ extends Control
 
 func _ready() -> void:
 	back_button.pressed.connect(_show_home)
-	wallet_button.pressed.connect(func(): _open_placeholder("Wallet"))
-	crypto_button.pressed.connect(func(): _open_placeholder("Crypto"))
+	wallet_button.pressed.connect(func(): _open_app("Wallet", WALLET_SCENE))
+	crypto_button.pressed.connect(func(): _open_app("Crypto", CRYPTO_SCENE))
 	converter_button.pressed.connect(func(): _open_placeholder("Converter"))
 	settings_button.pressed.connect(func(): _open_placeholder("Settings"))
 	_show_home()
@@ -35,6 +39,14 @@ func _open_placeholder(app_name: String) -> void:
 	var ibl := Label.new()
 	ibl.text = "%s app coming soon..." % app_name
 	app_container.add_child(ibl)
+
+func _open_app(app_name: String, scene: PackedScene) -> void:
+	_clear_app()
+	title_label.text = app_name
+	home_grid.hide()
+	app_container.show()
+	back_button.show()
+	app_container.add_child(scene.instantiate())
 
 func _clear_app() -> void:
 	for child in app_container.get_children():

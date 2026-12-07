@@ -67,10 +67,30 @@ layout_mode = 2
 size_flags_horizontal = 3
 text = "Crypto"
 
+[node name="MarketsButton" type="Button" parent="PhoneBody/Layout/HomeGrid" unique_id=1630242790]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Markets"
+
 [node name="ConverterButton" type="Button" parent="PhoneBody/Layout/HomeGrid" unique_id=1630242787]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Converter"
+
+[node name="NewsButton" type="Button" parent="PhoneBody/Layout/HomeGrid" unique_id=1630242791]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "News"
+
+[node name="ProfileButton" type="Button" parent="PhoneBody/Layout/HomeGrid" unique_id=1630242792]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Profile"
+
+[node name="MissionsButton" type="Button" parent="PhoneBody/Layout/HomeGrid" unique_id=1630242793]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Missions"
 
 [node name="SettingsButton" type="Button" parent="PhoneBody/Layout/HomeGrid" unique_id=1630242788]
 layout_mode = 2
