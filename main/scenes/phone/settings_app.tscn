@@ -25,6 +25,13 @@ value = 1.0
 layout_mode = 2
 text = "Fullscreen"
 
+[node name="ThemeLabel" type="Label" parent="."]
+layout_mode = 2
+text = "Phone Theme"
+
+[node name="ThemeOption" type="OptionButton" parent="."]
+layout_mode = 2
+
 [node name="QuitMenuButton" type="Button" parent="."]
 layout_mode = 2
 text = "Main Menu"

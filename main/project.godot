@@ -17,10 +17,10 @@ config/icon="res://icon.svg"
 
 [autoload]
 
-EconomyManager="*uid://4wm03le5q1el"
-MarketData="*uid://c1umkf4ugqtqt"
-ProgressionManager="*uid://dgemikd67eypg"
-SaveManager="*uid://c6wj1qo4gw613"
+EconomyManager="*res://scripts/systems/economy_manager.gd"
+MarketData="*res://scripts/systems/market_data.gd"
+ProgressionManager="*res://scripts/systems/progression_manager.gd"
+SaveManager="*res://scripts/systems/save_manager.gd"
 
 [display]
 

@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/casino/vip_gate.gd" id="1_vip"]
+[ext_resource type="PackedScene" uid="uid://ltrildoolivy" path="res://scenes/casino/interactable.tscn" id="2_inter"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gate"]
+size = Vector2(650, 20)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_inter"]
+radius = 40.0
+
+[node name="VipGate" type="StaticBody2D"]
+script = ExtResource("1_vip")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_gate")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_left = -325.0
+offset_top = -6.0
+offset_right = 325.0
+offset_bottom = 6.0
+color = Color(0.83, 0.69, 0.22, 1)
+
+[node name="Interactable" parent="." instance=ExtResource("2_inter")]
+prompt_text = "Press E: VIP Entrance (Lv. 5)"
+
+[node name="CollisionShape2D" parent="Interactable" index="0"]
+shape = SubResource("CircleShape2D_inter")

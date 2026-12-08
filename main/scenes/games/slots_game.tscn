@@ -1,0 +1,138 @@
+[gd_scene format=3 uid="uid://cot1cmqgjygrf"]
+
+[ext_resource type="Script" uid="uid://dptxlrkt7p76x" path="res://scripts/games/slots_game.gd" id="1_slots"]
+[ext_resource type="Texture2D" path="res://assets/games/slots/Components/reel_bg.png" id="2_reelbg"]
+[ext_resource type="Texture2D" path="res://assets/games/slots/Components/slots_fg.png" id="3_slotsfg"]
+
+[node name="SlotsGame" type="Control" unique_id=242094263]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_slots")
+
+[node name="Dimmer" type="ColorRect" parent="." unique_id=134848547]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.55)
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=134848548]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -260.0
+offset_top = -220.0
+offset_right = 260.0
+offset_bottom = 220.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.14, 0.07, 0.12, 1)
+
+[node name="Border" type="ReferenceRect" parent="ColorRect" unique_id=134848549]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+border_color = Color(0.83, 0.69, 0.22, 1)
+border_width = 3.0
+editor_only = false
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ColorRect" unique_id=833000310]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = 12.0
+offset_right = -12.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TitleLabel" type="Label" parent="ColorRect/VBoxContainer" unique_id=113899286]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.35, 1)
+theme_override_font_sizes/font_size = 34
+text = "SLOTS"
+horizontal_alignment = 1
+
+[node name="MachineFrame" type="Control" parent="ColorRect/VBoxContainer" unique_id=2121801534]
+custom_minimum_size = Vector2(360, 180)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="ReelBg" type="TextureRect" parent="ColorRect/VBoxContainer/MachineFrame" unique_id=2121801533]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = 32.0
+offset_right = -24.0
+offset_bottom = -32.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_reelbg")
+expand_mode = 1
+
+[node name="Reels" type="HBoxContainer" parent="ColorRect/VBoxContainer/MachineFrame" unique_id=2121801535]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+theme_override_constants/separation = 24
+
+[node name="Reel1" type="TextureRect" parent="ColorRect/VBoxContainer/MachineFrame/Reels" unique_id=1128696445]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Reel2" type="TextureRect" parent="ColorRect/VBoxContainer/MachineFrame/Reels" unique_id=2074033979]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Reel3" type="TextureRect" parent="ColorRect/VBoxContainer/MachineFrame/Reels" unique_id=156866031]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SlotsFg" type="TextureRect" parent="ColorRect/VBoxContainer/MachineFrame" unique_id=2121801536]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_slotsfg")
+expand_mode = 1
+
+[node name="ResultLabel" type="Label" parent="ColorRect/VBoxContainer" unique_id=888635741]
+layout_mode = 2
+text = "Bet: 50 CHP"
+
+[node name="SpinButton" type="Button" parent="ColorRect/VBoxContainer" unique_id=1016088703]
+layout_mode = 2
+text = "Spin (50 CHP)"
+
+[node name="CloseButton" type="Button" parent="ColorRect/VBoxContainer" unique_id=778263332]
+layout_mode = 2
+text = "Close"

@@ -1,0 +1,443 @@
+[gd_scene format=3 uid="uid://cr0h7gm82rywt"]
+
+[ext_resource type="PackedScene" uid="uid://b68ap04qke6sy" path="res://scenes/characters/player.tscn" id="1_eswjx"]
+[ext_resource type="Script" uid="uid://dvjg75nhnwpsw" path="res://scripts/casino/casino_lobby.gd" id="1_mxlco"]
+[ext_resource type="Script" uid="uid://cx61ndrdeidfc" path="res://scripts/casino/interactable.gd" id="2_mfiwv"]
+[ext_resource type="PackedScene" uid="uid://ltrildoolivy" path="res://scenes/casino/interactable.tscn" id="4_v4j2u"]
+[ext_resource type="PackedScene" uid="uid://dii3uf3obn8e" path="res://scenes/phone/smartphone.tscn" id="5_phone"]
+[ext_resource type="PackedScene" path="res://scenes/casino/vip_gate.tscn" id="6_vip"]
+[ext_resource type="PackedScene" path="res://scenes/characters/npc.tscn" id="7_npc"]
+[ext_resource type="TileSet" uid="uid://cmnrj2qcxo7vi" path="res://assets/casino_tileset.tres" id="8_tiles"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/dealer_frames.tres" id="9_dealer"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/patron_f_frames.tres" id="10_pf"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/patron_m_frames.tres" id="11_pm"]
+[ext_resource type="Texture2D" path="res://assets/props/machine_slot_777.png" id="12_slot"]
+[ext_resource type="Texture2D" path="res://assets/props/desk_top_a.png" id="13_desk"]
+[ext_resource type="Texture2D" path="res://assets/props/casino_roulette_table.png" id="14_roul"]
+[ext_resource type="Texture2D" path="res://assets/props/vending_red.png" id="15_arc"]
+[ext_resource type="Texture2D" path="res://assets/props/chalkboard_wide.png" id="16_board"]
+[ext_resource type="Texture2D" path="res://assets/props/casino_stanchion.png" id="17_stanchion"]
+[ext_resource type="Texture2D" path="res://assets/props/casino_neon_arch.png" id="18_arch"]
+[ext_resource type="Texture2D" path="res://assets/props/casino_bar_stool.png" id="19_stool"]
+[ext_resource type="Texture2D" path="res://assets/props/park_bench_a.png" id="20_bench"]
+[ext_resource type="Texture2D" path="res://assets/props/night_street_lamp.png" id="21_lamp"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_h"]
+size = Vector2(1920, 96)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_v"]
+size = Vector2(32, 1080)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vip_side"]
+size = Vector2(16, 380)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iou73"]
+size = Vector2(40, 40)
+
+[node name="CasinoLobby" type="Node2D" unique_id=668306030]
+y_sort_enabled = true
+script = ExtResource("1_mxlco")
+
+[node name="FloorLayer" type="TileMapLayer" parent="." unique_id=1900300001]
+z_index = -3
+tile_set = ExtResource("8_tiles")
+
+[node name="WallLayer" type="TileMapLayer" parent="." unique_id=1900300002]
+z_index = -2
+tile_set = ExtResource("8_tiles")
+
+[node name="DecorLayer" type="TileMapLayer" parent="." unique_id=1900300003]
+z_index = -2
+tile_set = ExtResource("8_tiles")
+
+[node name="Zones" type="Node2D" parent="." unique_id=1900100001]
+z_index = -1
+
+[node name="SlotsLabel" type="Label" parent="Zones" unique_id=1900100003]
+offset_left = 72.0
+offset_top = 104.0
+offset_right = 260.0
+offset_bottom = 132.0
+theme_override_font_sizes/font_size = 16
+text = "SLOTS AREA"
+
+[node name="LobbyLabel" type="Label" parent="Zones" unique_id=1900100005]
+offset_left = 72.0
+offset_top = 552.0
+offset_right = 260.0
+offset_bottom = 580.0
+theme_override_font_sizes/font_size = 16
+text = "MAIN LOBBY"
+
+[node name="TablesLabel" type="Label" parent="Zones" unique_id=1900100007]
+offset_left = 760.0
+offset_top = 456.0
+offset_right = 960.0
+offset_bottom = 484.0
+theme_override_font_sizes/font_size = 16
+text = "TABLE GAMES"
+
+[node name="ArcadeLabel" type="Label" parent="Zones" unique_id=1900100009]
+offset_left = 760.0
+offset_top = 840.0
+offset_right = 980.0
+offset_bottom = 868.0
+theme_override_font_sizes/font_size = 16
+text = "ARCADE CORNER"
+
+[node name="VipLabel" type="Label" parent="Zones" unique_id=1900100011]
+offset_left = 1260.0
+offset_top = 104.0
+offset_right = 1520.0
+offset_bottom = 132.0
+theme_override_font_sizes/font_size = 16
+text = "VIP CORNER (LV 5+)"
+
+[node name="Walls" type="StaticBody2D" parent="." unique_id=1900100020]
+
+[node name="TopWall" type="CollisionShape2D" parent="Walls" unique_id=1900100021]
+position = Vector2(960, 48)
+shape = SubResource("RectangleShape2D_wall_h")
+
+[node name="BottomWall" type="CollisionShape2D" parent="Walls" unique_id=1900100022]
+position = Vector2(960, 1096)
+shape = SubResource("RectangleShape2D_wall_h")
+
+[node name="LeftWall" type="CollisionShape2D" parent="Walls" unique_id=1900100023]
+position = Vector2(16, 540)
+shape = SubResource("RectangleShape2D_wall_v")
+
+[node name="RightWall" type="CollisionShape2D" parent="Walls" unique_id=1900100024]
+position = Vector2(1904, 540)
+shape = SubResource("RectangleShape2D_wall_v")
+
+[node name="VipSideWall" type="CollisionShape2D" parent="Walls" unique_id=1900100025]
+position = Vector2(1220, 190)
+shape = SubResource("RectangleShape2D_vip_side")
+
+[node name="VipSideVisual" type="ColorRect" parent="Walls/VipSideWall" unique_id=1900100026]
+offset_left = -8.0
+offset_top = -190.0
+offset_right = 8.0
+offset_bottom = 190.0
+color = Color(0.25, 0.18, 0.14, 1)
+
+[node name="VipGate" parent="." unique_id=1900100027 instance=ExtResource("6_vip")]
+position = Vector2(1546, 380)
+
+[node name="Player" parent="." unique_id=2085834919 instance=ExtResource("1_eswjx")]
+position = Vector2(340, 820)
+
+[node name="Interactable" type="Area2D" parent="." unique_id=880675649]
+position = Vector2(320, 220)
+script = ExtResource("2_mfiwv")
+prompt_text = "Press E to play Slots"
+metadata/_custom_type_script = "uid://cx61ndrdeidfc"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactable" unique_id=1428234174]
+shape = SubResource("RectangleShape2D_iou73")
+
+[node name="Sprite2D" type="Sprite2D" parent="Interactable" unique_id=1019673115]
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("12_slot")
+
+[node name="Label" type="Label" parent="Interactable" unique_id=1019673116]
+offset_left = -40.0
+offset_top = -64.0
+offset_right = 40.0
+offset_bottom = -44.0
+theme_override_colors/font_color = Color(1, 0.88, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 13
+text = "SLOTS"
+horizontal_alignment = 1
+
+[node name="UILayer" type="CanvasLayer" parent="." unique_id=1347895631]
+
+[node name="InteractionPrompt" type="Label" parent="UILayer" unique_id=1697167853]
+visible = false
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -70.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 0.9, 0.45, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+horizontal_alignment = 1
+
+[node name="BalanceLabel" type="Label" parent="UILayer" unique_id=1476337024]
+offset_left = 24.0
+offset_top = 18.0
+offset_right = 300.0
+offset_bottom = 64.0
+theme_override_colors/font_color = Color(1, 0.85, 0.35, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+
+[node name="Smartphone" parent="UILayer" unique_id=505160887 instance=ExtResource("5_phone")]
+visible = false
+
+[node name="BlackJackInteractable" parent="." unique_id=1584717058 instance=ExtResource("4_v4j2u")]
+position = Vector2(1080, 580)
+prompt_text = "Press E to play Blackjack"
+
+[node name="Sprite2D" type="Sprite2D" parent="BlackJackInteractable" unique_id=245072580]
+modulate = Color(0.55, 0.95, 0.65, 1)
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("13_desk")
+
+[node name="Label" type="Label" parent="BlackJackInteractable" unique_id=245072590]
+offset_left = -50.0
+offset_top = -54.0
+offset_right = 50.0
+offset_bottom = -34.0
+theme_override_colors/font_color = Color(1, 0.88, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 13
+text = "BLACKJACK"
+horizontal_alignment = 1
+
+[node name="RouletteInteractable" parent="." unique_id=1584717059 instance=ExtResource("4_v4j2u")]
+position = Vector2(1480, 580)
+prompt_text = "Press E to play Roulette"
+
+[node name="Sprite2D" type="Sprite2D" parent="RouletteInteractable" unique_id=245072581]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("14_roul")
+
+[node name="Label" type="Label" parent="RouletteInteractable" unique_id=245072591]
+offset_left = -50.0
+offset_top = -56.0
+offset_right = 50.0
+offset_bottom = -36.0
+theme_override_colors/font_color = Color(1, 0.88, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 13
+text = "ROULETTE"
+horizontal_alignment = 1
+
+[node name="DiceInteractable" parent="." unique_id=1584717060 instance=ExtResource("4_v4j2u")]
+position = Vector2(1080, 920)
+prompt_text = "Press E to play Dice"
+
+[node name="Sprite2D" type="Sprite2D" parent="DiceInteractable" unique_id=245072582]
+modulate = Color(1, 0.9, 0.45, 1)
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("13_desk")
+
+[node name="Label" type="Label" parent="DiceInteractable" unique_id=245072592]
+offset_left = -40.0
+offset_top = -54.0
+offset_right = 40.0
+offset_bottom = -34.0
+theme_override_colors/font_color = Color(1, 0.88, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 13
+text = "DICE"
+horizontal_alignment = 1
+
+[node name="PlinkoInteractable" parent="." unique_id=1584717061 instance=ExtResource("4_v4j2u")]
+position = Vector2(1480, 920)
+prompt_text = "Press E to play Plinko"
+
+[node name="Sprite2D" type="Sprite2D" parent="PlinkoInteractable" unique_id=245072583]
+modulate = Color(0.5, 0.8, 1, 1)
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("13_desk")
+
+[node name="Label" type="Label" parent="PlinkoInteractable" unique_id=245072593]
+offset_left = -40.0
+offset_top = -54.0
+offset_right = 40.0
+offset_bottom = -34.0
+theme_override_colors/font_color = Color(1, 0.88, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 13
+text = "PLINKO"
+horizontal_alignment = 1
+
+[node name="VipSlotInteractable" parent="." unique_id=1584717062 instance=ExtResource("4_v4j2u")]
+position = Vector2(1546, 200)
+prompt_text = "Press E to play VIP Slots (200 CHP)"
+
+[node name="Sprite2D" type="Sprite2D" parent="VipSlotInteractable" unique_id=245072584]
+modulate = Color(1, 0.88, 0.45, 1)
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("12_slot")
+
+[node name="Label" type="Label" parent="VipSlotInteractable" unique_id=245072594]
+offset_left = -45.0
+offset_top = -64.0
+offset_right = 45.0
+offset_bottom = -44.0
+theme_override_colors/font_color = Color(1, 0.88, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 13
+text = "VIP SLOTS"
+horizontal_alignment = 1
+
+[node name="InfoBoardInteractable" parent="." unique_id=1584717063 instance=ExtResource("4_v4j2u")]
+position = Vector2(180, 740)
+prompt_text = "Press E: Casino Info Board"
+
+[node name="Sprite2D" type="Sprite2D" parent="InfoBoardInteractable" unique_id=245072585]
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("16_board")
+
+[node name="Label" type="Label" parent="InfoBoardInteractable" unique_id=245072595]
+offset_left = -40.0
+offset_top = -44.0
+offset_right = 40.0
+offset_bottom = -24.0
+theme_override_colors/font_color = Color(1, 0.88, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 13
+text = "INFO"
+horizontal_alignment = 1
+
+[node name="SlotMachine2" parent="." unique_id=1584717064 instance=ExtResource("4_v4j2u")]
+position = Vector2(220, 220)
+prompt_text = "Press E to play Slots"
+
+[node name="Sprite2D" type="Sprite2D" parent="SlotMachine2" unique_id=245072586]
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("12_slot")
+
+[node name="SlotMachine3" parent="." unique_id=1584717065 instance=ExtResource("4_v4j2u")]
+position = Vector2(420, 220)
+prompt_text = "Press E to play Slots"
+
+[node name="Sprite2D" type="Sprite2D" parent="SlotMachine3" unique_id=245072587]
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("12_slot")
+
+[node name="DecorProps" type="Node2D" parent="." unique_id=1900400001]
+y_sort_enabled = true
+
+[node name="NeonArch" type="Sprite2D" parent="DecorProps" unique_id=1900400002]
+position = Vector2(352, 86)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("18_arch")
+
+[node name="StanchionLeft" type="Sprite2D" parent="DecorProps" unique_id=1900400003]
+position = Vector2(1248, 380)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("17_stanchion")
+
+[node name="StanchionRight" type="Sprite2D" parent="DecorProps" unique_id=1900400004]
+position = Vector2(1848, 380)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("17_stanchion")
+
+[node name="Stool1" type="Sprite2D" parent="DecorProps" unique_id=1900400005]
+position = Vector2(220, 272)
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("19_stool")
+
+[node name="Stool2" type="Sprite2D" parent="DecorProps" unique_id=1900400006]
+position = Vector2(320, 272)
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("19_stool")
+
+[node name="Stool3" type="Sprite2D" parent="DecorProps" unique_id=1900400007]
+position = Vector2(420, 272)
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("19_stool")
+
+[node name="VipStool" type="Sprite2D" parent="DecorProps" unique_id=1900400008]
+position = Vector2(1546, 252)
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("19_stool")
+
+[node name="LobbyBench1" type="Sprite2D" parent="DecorProps" unique_id=1900400009]
+position = Vector2(520, 680)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("20_bench")
+
+[node name="LobbyBench2" type="Sprite2D" parent="DecorProps" unique_id=1900400010]
+position = Vector2(520, 860)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("20_bench")
+
+[node name="VendingLeft" type="Sprite2D" parent="DecorProps" unique_id=1900400011]
+position = Vector2(840, 920)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("15_arc")
+
+[node name="VendingRight" type="Sprite2D" parent="DecorProps" unique_id=1900400012]
+position = Vector2(1740, 920)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("15_arc")
+
+[node name="Lamp1" type="Sprite2D" parent="DecorProps" unique_id=1900400013]
+position = Vector2(100, 560)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("21_lamp")
+
+[node name="Lamp2" type="Sprite2D" parent="DecorProps" unique_id=1900400014]
+position = Vector2(620, 560)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("21_lamp")
+
+[node name="VipLamp1" type="Sprite2D" parent="DecorProps" unique_id=1900400015]
+position = Vector2(1280, 120)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("21_lamp")
+
+[node name="VipLamp2" type="Sprite2D" parent="DecorProps" unique_id=1900400016]
+position = Vector2(1820, 120)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("21_lamp")
+
+[node name="NPCs" type="Node2D" parent="." unique_id=1900200001]
+
+[node name="BlackjackDealer" parent="NPCs" unique_id=1900200002 instance=ExtResource("7_npc")]
+position = Vector2(1080, 540)
+is_dealer = true
+npc_color = Color(1, 0.95, 0.85, 1)
+custom_frames = ExtResource("9_dealer")
+dialogue_lines = Array[String](["Welcome to Blackjack! 21 pays big.", "Dealer stands on 17."])
+
+[node name="RouletteDealer" parent="NPCs" unique_id=1900200003 instance=ExtResource("7_npc")]
+position = Vector2(1480, 540)
+is_dealer = true
+npc_color = Color(1, 0.95, 0.85, 1)
+custom_frames = ExtResource("9_dealer")
+dialogue_lines = Array[String](["Red or Black? Place your bets!", "Watch out for green 0!"])
+
+[node name="Receptionist" parent="NPCs" unique_id=1900200004 instance=ExtResource("7_npc")]
+position = Vector2(240, 620)
+is_dealer = true
+npc_color = Color(1, 1, 1, 1)
+custom_frames = ExtResource("10_pf")
+dialogue_lines = Array[String](["Welcome to CASINC!", "Press Tab or P anytime to open your phone.", "Claim +200 CHP daily in your Wallet app!"])
+
+[node name="Patron1" parent="NPCs" unique_id=1900200005 instance=ExtResource("7_npc")]
+position = Vector2(460, 260)
+npc_color = Color(1, 1, 1, 1)
+custom_frames = ExtResource("11_pm")
+
+[node name="Patron2" parent="NPCs" unique_id=1900200006 instance=ExtResource("7_npc")]
+position = Vector2(520, 760)
+npc_color = Color(1, 1, 1, 1)
+custom_frames = ExtResource("10_pf")
+
+[node name="Patron3" parent="NPCs" unique_id=1900200007 instance=ExtResource("7_npc")]
+position = Vector2(1260, 680)
+npc_color = Color(1, 1, 1, 1)
+custom_frames = ExtResource("11_pm")
+
+[node name="Patron4" parent="NPCs" unique_id=1900200008 instance=ExtResource("7_npc")]
+position = Vector2(1280, 900)
+npc_color = Color(0.95, 0.55, 0.3, 1)

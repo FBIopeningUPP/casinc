@@ -1,0 +1,90 @@
+[gd_scene format=3 uid="uid://cypqeb5jcrnyi"]
+
+[ext_resource type="Script" uid="uid://bwx4dnm7gawfm" path="res://scripts/games/roulette_game.gd" id="1_roulette"]
+
+[node name="RouletteGame" type="Control" unique_id=1908660966]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_roulette")
+
+[node name="Dimmer" type="ColorRect" parent="." unique_id=1910493312]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.55)
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1910493313]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -260.0
+offset_top = -170.0
+offset_right = 260.0
+offset_bottom = 170.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.24, 0.07, 0.09, 1)
+
+[node name="Border" type="ReferenceRect" parent="ColorRect" unique_id=1910493314]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+border_color = Color(0.83, 0.69, 0.22, 1)
+border_width = 3.0
+editor_only = false
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ColorRect" unique_id=854777016]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = 12.0
+offset_right = -12.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TitleLabel" type="Label" parent="ColorRect/VBoxContainer" unique_id=1046430460]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.35, 1)
+theme_override_font_sizes/font_size = 34
+text = "ROULETTE"
+horizontal_alignment = 1
+
+[node name="WheelLabel" type="Label" parent="ColorRect/VBoxContainer" unique_id=364291667]
+layout_mode = 2
+text = "SPIN TO PLAY"
+
+[node name="ResultLabel" type="Label" parent="ColorRect/VBoxContainer" unique_id=1145069997]
+layout_mode = 2
+text = "Bet: 50 CHP"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ColorRect/VBoxContainer" unique_id=1523468993]
+layout_mode = 2
+
+[node name="RedButton" type="Button" parent="ColorRect/VBoxContainer/HBoxContainer" unique_id=198353054]
+layout_mode = 2
+text = "Red (50)"
+
+[node name="BlackButton" type="Button" parent="ColorRect/VBoxContainer/HBoxContainer" unique_id=651232425]
+layout_mode = 2
+text = "Black (50)"
+
+[node name="CloseButton" type="Button" parent="ColorRect/VBoxContainer/HBoxContainer" unique_id=1464936150]
+layout_mode = 2
+text = "Close"

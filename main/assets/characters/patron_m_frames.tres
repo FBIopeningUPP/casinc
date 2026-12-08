@@ -1,0 +1,31 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/characters/Exported PNGs/Male/Character 1/Clothes 3/Character1M_3_idle_0.png" id="idle_0"]
+[ext_resource type="Texture2D" path="res://assets/characters/Exported PNGs/Male/Character 1/Clothes 3/Character1M_3_idle_1.png" id="idle_1"]
+[ext_resource type="Texture2D" path="res://assets/characters/Exported PNGs/Male/Character 1/Clothes 3/Character1M_3_idle_2.png" id="idle_2"]
+[ext_resource type="Texture2D" path="res://assets/characters/Exported PNGs/Male/Character 1/Clothes 3/Character1M_3_idle_3.png" id="idle_3"]
+[ext_resource type="Texture2D" path="res://assets/characters/Exported PNGs/Male/Character 1/Clothes 3/Character1M_3_idle_4.png" id="idle_4"]
+[ext_resource type="Texture2D" path="res://assets/characters/Exported PNGs/Male/Character 1/Clothes 3/Character1M_3_idle_5.png" id="idle_5"]
+[ext_resource type="Texture2D" path="res://assets/characters/Exported PNGs/Male/Character 1/Clothes 3/Character1M_3_idle_6.png" id="idle_6"]
+[ext_resource type="Texture2D" path="res://assets/characters/Exported PNGs/Male/Character 1/Clothes 3/Character1M_3_idle_7.png" id="idle_7"]
+[ext_resource type="Texture2D" path="res://assets/characters/Exported PNGs/Male/Character 1/Clothes 3/Character1M_3_run_0.png" id="run_0"]
+[ext_resource type="Texture2D" path="res://assets/characters/Exported PNGs/Male/Character 1/Clothes 3/Character1M_3_run_1.png" id="run_1"]
+[ext_resource type="Texture2D" path="res://assets/characters/Exported PNGs/Male/Character 1/Clothes 3/Character1M_3_run_2.png" id="run_2"]
+[ext_resource type="Texture2D" path="res://assets/characters/Exported PNGs/Male/Character 1/Clothes 3/Character1M_3_run_3.png" id="run_3"]
+[ext_resource type="Texture2D" path="res://assets/characters/Exported PNGs/Male/Character 1/Clothes 3/Character1M_3_run_4.png" id="run_4"]
+[ext_resource type="Texture2D" path="res://assets/characters/Exported PNGs/Male/Character 1/Clothes 3/Character1M_3_run_5.png" id="run_5"]
+[ext_resource type="Texture2D" path="res://assets/characters/Exported PNGs/Male/Character 1/Clothes 3/Character1M_3_run_6.png" id="run_6"]
+[ext_resource type="Texture2D" path="res://assets/characters/Exported PNGs/Male/Character 1/Clothes 3/Character1M_3_run_7.png" id="run_7"]
+
+[resource]
+animations = [{
+"frames": [{"duration": 1.0, "texture": ExtResource("idle_0")}, {"duration": 1.0, "texture": ExtResource("idle_1")}, {"duration": 1.0, "texture": ExtResource("idle_2")}, {"duration": 1.0, "texture": ExtResource("idle_3")}, {"duration": 1.0, "texture": ExtResource("idle_4")}, {"duration": 1.0, "texture": ExtResource("idle_5")}, {"duration": 1.0, "texture": ExtResource("idle_6")}, {"duration": 1.0, "texture": ExtResource("idle_7")}],
+"loop": true,
+"name": &"idle",
+"speed": 8.0
+}, {
+"frames": [{"duration": 1.0, "texture": ExtResource("run_0")}, {"duration": 1.0, "texture": ExtResource("run_1")}, {"duration": 1.0, "texture": ExtResource("run_2")}, {"duration": 1.0, "texture": ExtResource("run_3")}, {"duration": 1.0, "texture": ExtResource("run_4")}, {"duration": 1.0, "texture": ExtResource("run_5")}, {"duration": 1.0, "texture": ExtResource("run_6")}, {"duration": 1.0, "texture": ExtResource("run_7")}],
+"loop": true,
+"name": &"walk",
+"speed": 10.0
+}]
