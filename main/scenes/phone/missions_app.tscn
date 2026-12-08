@@ -1,8 +1,8 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://b53d13d8i5vru"]
 
-[ext_resource type="Script" path="res://scripts/phone/missions_app.gd" id="1_miss"]
+[ext_resource type="Script" uid="uid://or3wfn1b174a" path="res://scripts/phone/missions_app.gd" id="1_miss"]
 
-[node name="MissionsApp" type="VBoxContainer"]
+[node name="MissionsApp" type="VBoxContainer" unique_id=1210285452]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -11,18 +11,18 @@ grow_vertical = 2
 theme_override_constants/separation = 10
 script = ExtResource("1_miss")
 
-[node name="DailyTitle" type="Label" parent="."]
+[node name="DailyTitle" type="Label" parent="." unique_id=1286954262]
 layout_mode = 2
 text = "Daily Missions"
 
-[node name="DailyList" type="VBoxContainer" parent="."]
+[node name="DailyList" type="VBoxContainer" parent="." unique_id=338401984]
 layout_mode = 2
 theme_override_constants/separation = 6
 
-[node name="WeeklyTitle" type="Label" parent="."]
+[node name="WeeklyTitle" type="Label" parent="." unique_id=1536802587]
 layout_mode = 2
 text = "Weekly Challenges"
 
-[node name="WeeklyList" type="VBoxContainer" parent="."]
+[node name="WeeklyList" type="VBoxContainer" parent="." unique_id=903447773]
 layout_mode = 2
 theme_override_constants/separation = 6

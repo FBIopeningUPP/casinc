@@ -1,8 +1,8 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://qiwx5smc88b6"]
 
-[ext_resource type="Script" path="res://scripts/phone/profile_app.gd" id="1_prof"]
+[ext_resource type="Script" uid="uid://3cdsk0iiuh3q" path="res://scripts/phone/profile_app.gd" id="1_prof"]
 
-[node name="ProfileApp" type="VBoxContainer"]
+[node name="ProfileApp" type="VBoxContainer" unique_id=528056576]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -11,24 +11,24 @@ grow_vertical = 2
 theme_override_constants/separation = 10
 script = ExtResource("1_prof")
 
-[node name="LevelLabel" type="Label" parent="."]
+[node name="LevelLabel" type="Label" parent="." unique_id=763731041]
 layout_mode = 2
 text = "Level 1"
 
-[node name="XpLabel" type="Label" parent="."]
+[node name="XpLabel" type="Label" parent="." unique_id=680213253]
 layout_mode = 2
 text = "XP: 0 / 100"
 
-[node name="StatsLabel" type="Label" parent="."]
+[node name="StatsLabel" type="Label" parent="." unique_id=2048761272]
 layout_mode = 2
 text = "Games Played: 0"
 autowrap_mode = 3
 
-[node name="AchievementsTitle" type="Label" parent="."]
+[node name="AchievementsTitle" type="Label" parent="." unique_id=407367015]
 layout_mode = 2
 text = "Achievements"
 
-[node name="AchievementsList" type="VBoxContainer" parent="."]
+[node name="AchievementsList" type="VBoxContainer" parent="." unique_id=1256004104]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/separation = 6

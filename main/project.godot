@@ -19,6 +19,8 @@ config/icon="res://icon.svg"
 
 EconomyManager="*uid://4wm03le5q1el"
 MarketData="*uid://c1umkf4ugqtqt"
+ProgressionManager="*uid://dgemikd67eypg"
+SaveManager="*uid://c6wj1qo4gw613"
 
 [display]
 
