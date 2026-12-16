@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="main"
+config/name="casinc"
 run/main_scene="uid://dgdxpx2ssluu1"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
@@ -21,6 +21,7 @@ EconomyManager="*res://scripts/systems/economy_manager.gd"
 MarketData="*res://scripts/systems/market_data.gd"
 ProgressionManager="*res://scripts/systems/progression_manager.gd"
 SaveManager="*res://scripts/systems/save_manager.gd"
+AudioManager="*res://scripts/systems/audio_manager.gd"
 
 [display]
 

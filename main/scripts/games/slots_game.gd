@@ -41,6 +41,7 @@ func _on_spin_pressed() -> void:
 		return
 	
 	spin_button.disabled = true
+	close_button.disabled = true
 	result_label.text = "Spinning..."
 
 	var r1: String = SYMBOLS.pick_random()
@@ -64,9 +65,11 @@ func _on_spin_pressed() -> void:
 	reel_3.texture = SYMBOL_TEXTURES[r3]
 	_bounce(reel_3)
 	spin_button.disabled = false
+	close_button.disabled = false
 	
 	if r1 == r2 and r2 == r3:
 		EconomyManager.add_chips(jackpot_payout)
+		AudioManager.play("jackpot")
 		result_label.text = "JACKPOT! +%d CHP" % jackpot_payout
 	elif r1 == r2 or r2 == r3 or r1 == r3:
 		EconomyManager.add_chips(pair_payout)

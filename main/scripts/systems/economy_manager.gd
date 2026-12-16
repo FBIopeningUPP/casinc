@@ -12,10 +12,11 @@ func add_chips(amount: int, reason: String = "Win") -> void:
 	if amount <= 0:
 		return
 	balance += amount
-	if reason != "Daily Reward":
+	if reason not in ["Daily Reward", "Emergency Bailout", "Mission Reward"]:
 		ProgressionManager.record_win(amount)
 	_log_tx("+%d CHP (%s)" % [amount, reason])
 	balance_changed.emit(balance)
+	AudioManager.play("win")
 
 func spend_chips(amount: int, reason: String = "Bet") -> bool:
 	if not can_afford(amount):
@@ -24,6 +25,7 @@ func spend_chips(amount: int, reason: String = "Bet") -> bool:
 	ProgressionManager.record_bet()
 	_log_tx("-%d CHP (%s)" % [amount, reason])
 	balance_changed.emit(balance)
+	AudioManager.play("click")
 	return true
 
 func claim_daily() -> bool:

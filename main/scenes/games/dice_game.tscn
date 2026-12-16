@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cj75njjx455p5"]
 
 [ext_resource type="Script" uid="uid://b8s5dtjwp2aa3" path="res://scripts/games/dice_game.gd" id="1_67jjc"]
-[ext_resource type="Texture2D" path="res://assets/games/dice/Dice Normal/dice_full_normal.png" id="2_dicebg"]
+[ext_resource type="Texture2D" uid="uid://bl5je4hr2kb37" path="res://assets/games/dice/Dice Normal/dice_full_normal.png" id="2_dicebg"]
 
 [node name="DiceGame" type="Control" unique_id=910055711]
 layout_mode = 3

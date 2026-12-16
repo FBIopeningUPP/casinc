@@ -20,6 +20,7 @@ func save_game() -> void:
 		"wins_count": ProgressionManager.wins_count,
 		"total_won": ProgressionManager.total_won,
 		"achievements": ProgressionManager.achievements,
+		"claimed_missions": ProgressionManager.claimed_missions,
 		"phone_theme": phone_theme,
 	}
 	var file := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
@@ -46,4 +47,24 @@ func load_game() -> void:
 	ProgressionManager.wins_count = parsed.get("wins_count", 0)
 	ProgressionManager.total_won = parsed.get("total_won", 0)
 	ProgressionManager.achievements.assign(parsed.get("achievements", []))
+	ProgressionManager.claimed_missions.assign(parsed.get("claimed_missions", []))
 	phone_theme = parsed.get("phone_theme", "Midnight")
+
+
+func has_save() -> bool:
+	return FileAccess.file_exists(SAVE_PATH)
+
+func reset_save() -> void:
+	if FileAccess.file_exists(SAVE_PATH):
+		DirAccess.remove_absolute(SAVE_PATH)
+	EconomyManager.balance = 1000
+	EconomyManager.daily_claimed = false
+	EconomyManager.transactions.clear()
+	ProgressionManager.level = 1
+	ProgressionManager.xp = 0
+	ProgressionManager.games_played = 0
+	ProgressionManager.wins_count = 0
+	ProgressionManager.total_won = 0
+	ProgressionManager.achievements.clear()
+	ProgressionManager.claimed_missions.clear()
+	save_game()

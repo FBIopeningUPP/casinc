@@ -14,7 +14,6 @@ const PLINKO_SCENE: PackedScene = preload("res://scenes/games/plinko_game.tscn")
 @onready var plinko_interactable: Interactable = $PlinkoInteractable
 @onready var vip_slot_interactable: Interactable = $VipSlotInteractable
 @onready var info_board_interactable: Interactable = $InfoBoardInteractable
-var _info_index: int = 0
 @onready var player: CharacterBody2D = $Player
 @onready var interaction_prompt: Label = $UILayer/InteractionPrompt
 @onready var balance_label: Label = $UILayer/BalanceLabel
@@ -22,6 +21,12 @@ var _info_index: int = 0
 @onready var floor_layer: TileMapLayer = $FloorLayer
 @onready var wall_layer: TileMapLayer = $WallLayer
 @onready var decor_layer: TileMapLayer = $DecorLayer
+var _info_index: int = 0
+var _active_game: Control = null
+var _hud_level_label: Label
+var _hud_xp_bar: ProgressBar
+var _toast_label: Label
+var _last_balance: int = 0
 
 func _ready() -> void:
 	_build_map()
@@ -36,8 +41,14 @@ func _ready() -> void:
 	info_board_interactable.interacted.connect(_on_info_board_interacted)
 	player.interactable_entered.connect(_on_interactable_entered)
 	player.interactable_exited.connect(_on_interactable_exited)
+	_last_balance = EconomyManager.balance
 	_on_balance_changed(EconomyManager.balance)
 	EconomyManager.balance_changed.connect(_on_balance_changed)
+	_setup_hud()
+	ProgressionManager.updated.connect(_updated_hud)
+	ProgressionManager.leveled_up.connect(func(lv): _show_toast("LEVEL UP! You are now Lv. %d!" % lv))
+	ProgressionManager.achievement_unlocked.connect(func(t): _show_toast("Achievement: %s" % t))
+	_updated_hud()
 	
 func _on_interactable_interacted() -> void:
 	_open_game(SLOTS_SCENE)
@@ -51,6 +62,22 @@ func _on_interactable_exited() -> void:
 
 func _on_balance_changed(new_balance: int) -> void:
 	balance_label.text = "CHP: %d" % new_balance
+	var diff := new_balance - _last_balance
+	_last_balance = new_balance
+	if diff != 0:
+		_spawn_chip_popup(diff)
+
+func _spawn_chip_popup(diff: int) -> void:
+	var pop := Label.new()
+	pop.text = ("+%d CHP" % diff) if diff > 0 else ("%d CHP" % diff)
+	pop.modulate = Color(0.3, 1, 0.4) if diff > 0 else Color(1, 0.35, 0.35)
+	pop.add_theme_font_size_override("font_size", 22)
+	pop.position = balance_label.position + Vector2(120, 0)
+	ui_layer.add_child(pop)
+	var tw := create_tween().set_parallel(true)
+	tw.tween_property(pop, "position:y", pop.position.y  - 35, 0.8)
+	tw.tween_property(pop, "modulate:a", 0, 0)
+	tw.chain().tween_callback(pop.queue_free)
 
 func _on_blackjack_interacted() -> void:
 	_open_game(BLACKJACK_SCENE)
@@ -74,30 +101,40 @@ func _on_info_board_interacted() -> void:
 var is_game_open: bool = false
 
 func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_cancel"):
+		if is_game_open and is_instance_valid(_active_game):
+			_active_game._on_close_pressed()
+			return
+		if smartphone.visible:
+			smartphone.toggle()
+			return
 	if event.is_action_pressed("toggle_phone") and not is_game_open:
 		smartphone.toggle()
 
 func _build_map() -> void:
-	# Ornate carved stone floor across 60x34 tiles (1920x1088)
 	for x in range(60):
 		for y in range(34):
 			floor_layer.set_cell(Vector2i(x, y), 1, Vector2i(10, 10))
 
-	# Carpets (source 0): burgundy (0,2), green (5,2), gold (0,6), blue (5,6)
-	_fill_carpet(Rect2i(2, 3, 19, 12), Vector2i(0, 2))   # Slots Area
-	_fill_carpet(Rect2i(2, 17, 19, 15), Vector2i(0, 2))  # Main Lobby
-	_fill_carpet(Rect2i(23, 14, 35, 10), Vector2i(5, 2)) # Table Games
-	_fill_carpet(Rect2i(23, 26, 35, 6), Vector2i(5, 6))  # Arcade Corner
-	_fill_carpet(Rect2i(39, 3, 19, 9), Vector2i(0, 6))   # VIP Corner
+	_fill_carpet(Rect2i(2, 3, 19, 12), Vector2i(0, 2))  
+	_fill_carpet(Rect2i(2, 17, 19, 15), Vector2i(0, 2))  
+	_fill_carpet(Rect2i(23, 14, 35, 10), Vector2i(5, 2)) 
+	_fill_carpet(Rect2i(23, 26, 35, 6), Vector2i(5, 6))  
+	_fill_carpet(Rect2i(39, 3, 19, 9), Vector2i(0, 6))  
 
-	# Top wall along rows 0..2 (source 1: red luxury paneling 9,0..2, green at tables)
 	for x in range(60):
 		var col := 9 if x < 38 else 11
 		wall_layer.set_cell(Vector2i(x, 0), 1, Vector2i(col, 0))
 		wall_layer.set_cell(Vector2i(x, 1), 1, Vector2i(col, 1))
 		wall_layer.set_cell(Vector2i(x, 2), 1, Vector2i(col, 2))
+		wall_layer.set_cell(Vector2i(x, 33), 1, Vector2i(9, 2))
 
-	# Doors (source 2) & Posters (source 3) on top wall
+	for y in range(34):
+		wall_layer.set_cell(Vector2i(0, y), 1, Vector2i(9, 2))
+		wall_layer.set_cell(Vector2i(59, y), 1, Vector2i(11 if y < 12 else 9, 2))
+	for y in range(3, 12):
+		wall_layer.set_cell(Vector2i(38, y), 1, Vector2i(11, 2))
+
 	for dx in [0, 1]:
 		for dy in [0, 1]:
 			decor_layer.set_cell(Vector2i(10 + dx, 1 + dy), 2, Vector2i(3 + dx, 2 + dy)) # Stained glass entrance
@@ -109,9 +146,13 @@ func _build_map() -> void:
 
 
 func _fill_carpet(rect: Rect2i, atlas: Vector2i) -> void:
-	for x in range(rect.position.x, rect.end.x):
-		for y in range(rect.position.y, rect.end.y):
-			floor_layer.set_cell(Vector2i(x, y), 0, atlas)
+	for x in range(rect.position.x - 1, rect.end.x + 1):
+		for y in range(rect.position.y - 1, rect.end.y + 1):
+			var is_border := x < rect.position.x or x >= rect.end.x or y < rect.position.y or y >= rect.end.y
+			if is_border:
+				floor_layer.set_cell(Vector2i(x, y), 1, Vector2i(7, 13))
+			else:
+				floor_layer.set_cell(Vector2i(x, y), 0, atlas)
 
 
 func _open_game(game_scene: PackedScene) -> Control:
@@ -122,10 +163,44 @@ func _open_game(game_scene: PackedScene) -> Control:
 	player.set_physics_process(false)
 	player.set_process_unhandled_input(false)
 	var game: Control = game_scene.instantiate()
+	_active_game = game
 	game.closed.connect(func():
 		is_game_open = false
+		_active_game = null
 		player.set_physics_process(true)
 		player.set_process_unhandled_input(true)
 	)
 	ui_layer.add_child(game)
 	return game
+
+func _setup_hud() -> void:
+	var box := VBoxContainer.new()
+	box.position = Vector2(20, 60)
+	_hud_level_label = Label.new()
+	_hud_level_label.add_theme_font_size_override("font_size", 20)
+	_hud_xp_bar = ProgressBar.new()
+	_hud_xp_bar.custom_minimum_size = Vector2(180, 16)
+	_hud_xp_bar.show_percentage = false
+	box.add_child(_hud_level_label)
+	box.add_child(_hud_xp_bar)
+	ui_layer.add_child(box)
+	
+	_toast_label = Label.new()
+	_toast_label.position = Vector2(660, 24)
+	_toast_label.custom_minimum_size = Vector2(600, 40)
+	_toast_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_toast_label.add_theme_font_size_override("font_size", 26)
+	_toast_label.modulate.a = 0
+	ui_layer.add_child(_toast_label)
+	
+func _updated_hud() -> void:
+	_hud_level_label.text = "Lv. %d (%d/%d XP)" % [ProgressionManager.level, ProgressionManager.xp, ProgressionManager.xp_needed()]
+	_hud_xp_bar.max_value = ProgressionManager.xp_needed()
+	_hud_xp_bar.value = ProgressionManager.xp
+
+func _show_toast(msg: String) -> void:
+	_toast_label.text = msg
+	var tw := create_tween()
+	tw.tween_property(_toast_label, "modulate:a", 1, 0.2)
+	tw.tween_interval(2)
+	tw.tween_property(_toast_label, "modulate:a", 0, 0.4)

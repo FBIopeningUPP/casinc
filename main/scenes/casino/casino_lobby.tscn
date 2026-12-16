@@ -18,9 +18,6 @@
 [ext_resource type="Texture2D" path="res://assets/props/chalkboard_wide.png" id="16_board"]
 [ext_resource type="Texture2D" path="res://assets/props/casino_stanchion.png" id="17_stanchion"]
 [ext_resource type="Texture2D" path="res://assets/props/casino_neon_arch.png" id="18_arch"]
-[ext_resource type="Texture2D" path="res://assets/props/casino_bar_stool.png" id="19_stool"]
-[ext_resource type="Texture2D" path="res://assets/props/park_bench_a.png" id="20_bench"]
-[ext_resource type="Texture2D" path="res://assets/props/night_street_lamp.png" id="21_lamp"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_h"]
 size = Vector2(1920, 96)
@@ -32,7 +29,28 @@ size = Vector2(32, 1080)
 size = Vector2(16, 380)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_iou73"]
-size = Vector2(40, 40)
+size = Vector2(68, 78)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_slot_body"]
+size = Vector2(38, 52)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_table_body"]
+size = Vector2(52, 46)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_table_zone"]
+size = Vector2(84, 78)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_roul_body"]
+size = Vector2(132, 58)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_roul_zone"]
+size = Vector2(164, 92)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_board_body"]
+size = Vector2(98, 36)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_board_zone"]
+size = Vector2(128, 68)
 
 [node name="CasinoLobby" type="Node2D" unique_id=668306030]
 y_sort_enabled = true
@@ -153,6 +171,12 @@ theme_override_font_sizes/font_size = 13
 text = "SLOTS"
 horizontal_alignment = 1
 
+[node name="SolidBody" type="StaticBody2D" parent="Interactable" unique_id=1019673117]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactable/SolidBody" unique_id=1019673118]
+position = Vector2(0, 8)
+shape = SubResource("RectangleShape2D_slot_body")
+
 [node name="UILayer" type="CanvasLayer" parent="." unique_id=1347895631]
 
 [node name="InteractionPrompt" type="Label" parent="UILayer" unique_id=1697167853]
@@ -186,10 +210,18 @@ visible = false
 position = Vector2(1080, 580)
 prompt_text = "Press E to play Blackjack"
 
+[node name="CollisionShape2D" parent="BlackJackInteractable" index="0"]
+shape = SubResource("RectangleShape2D_table_zone")
+
 [node name="Sprite2D" type="Sprite2D" parent="BlackJackInteractable" unique_id=245072580]
 modulate = Color(0.55, 0.95, 0.65, 1)
 scale = Vector2(1.2, 1.2)
 texture = ExtResource("13_desk")
+
+[node name="SolidBody" type="StaticBody2D" parent="BlackJackInteractable" unique_id=245072680]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BlackJackInteractable/SolidBody" unique_id=245072780]
+shape = SubResource("RectangleShape2D_table_body")
 
 [node name="Label" type="Label" parent="BlackJackInteractable" unique_id=245072590]
 offset_left = -50.0
@@ -207,9 +239,17 @@ horizontal_alignment = 1
 position = Vector2(1480, 580)
 prompt_text = "Press E to play Roulette"
 
+[node name="CollisionShape2D" parent="RouletteInteractable" index="0"]
+shape = SubResource("RectangleShape2D_roul_zone")
+
 [node name="Sprite2D" type="Sprite2D" parent="RouletteInteractable" unique_id=245072581]
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("14_roul")
+
+[node name="SolidBody" type="StaticBody2D" parent="RouletteInteractable" unique_id=245072681]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RouletteInteractable/SolidBody" unique_id=245072781]
+shape = SubResource("RectangleShape2D_roul_body")
 
 [node name="Label" type="Label" parent="RouletteInteractable" unique_id=245072591]
 offset_left = -50.0
@@ -227,10 +267,18 @@ horizontal_alignment = 1
 position = Vector2(1080, 920)
 prompt_text = "Press E to play Dice"
 
+[node name="CollisionShape2D" parent="DiceInteractable" index="0"]
+shape = SubResource("RectangleShape2D_table_zone")
+
 [node name="Sprite2D" type="Sprite2D" parent="DiceInteractable" unique_id=245072582]
 modulate = Color(1, 0.9, 0.45, 1)
 scale = Vector2(1.2, 1.2)
 texture = ExtResource("13_desk")
+
+[node name="SolidBody" type="StaticBody2D" parent="DiceInteractable" unique_id=245072682]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DiceInteractable/SolidBody" unique_id=245072782]
+shape = SubResource("RectangleShape2D_table_body")
 
 [node name="Label" type="Label" parent="DiceInteractable" unique_id=245072592]
 offset_left = -40.0
@@ -248,10 +296,18 @@ horizontal_alignment = 1
 position = Vector2(1480, 920)
 prompt_text = "Press E to play Plinko"
 
+[node name="CollisionShape2D" parent="PlinkoInteractable" index="0"]
+shape = SubResource("RectangleShape2D_table_zone")
+
 [node name="Sprite2D" type="Sprite2D" parent="PlinkoInteractable" unique_id=245072583]
 modulate = Color(0.5, 0.8, 1, 1)
 scale = Vector2(1.2, 1.2)
 texture = ExtResource("13_desk")
+
+[node name="SolidBody" type="StaticBody2D" parent="PlinkoInteractable" unique_id=245072683]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlinkoInteractable/SolidBody" unique_id=245072783]
+shape = SubResource("RectangleShape2D_table_body")
 
 [node name="Label" type="Label" parent="PlinkoInteractable" unique_id=245072593]
 offset_left = -40.0
@@ -269,10 +325,19 @@ horizontal_alignment = 1
 position = Vector2(1546, 200)
 prompt_text = "Press E to play VIP Slots (200 CHP)"
 
+[node name="CollisionShape2D" parent="VipSlotInteractable" index="0"]
+shape = SubResource("RectangleShape2D_iou73")
+
 [node name="Sprite2D" type="Sprite2D" parent="VipSlotInteractable" unique_id=245072584]
 modulate = Color(1, 0.88, 0.45, 1)
 scale = Vector2(0.45, 0.45)
 texture = ExtResource("12_slot")
+
+[node name="SolidBody" type="StaticBody2D" parent="VipSlotInteractable" unique_id=245072684]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="VipSlotInteractable/SolidBody" unique_id=245072784]
+position = Vector2(0, 8)
+shape = SubResource("RectangleShape2D_slot_body")
 
 [node name="Label" type="Label" parent="VipSlotInteractable" unique_id=245072594]
 offset_left = -45.0
@@ -287,12 +352,20 @@ text = "VIP SLOTS"
 horizontal_alignment = 1
 
 [node name="InfoBoardInteractable" parent="." unique_id=1584717063 instance=ExtResource("4_v4j2u")]
-position = Vector2(180, 740)
+position = Vector2(110, 740)
 prompt_text = "Press E: Casino Info Board"
+
+[node name="CollisionShape2D" parent="InfoBoardInteractable" index="0"]
+shape = SubResource("RectangleShape2D_board_zone")
 
 [node name="Sprite2D" type="Sprite2D" parent="InfoBoardInteractable" unique_id=245072585]
 scale = Vector2(0.45, 0.45)
 texture = ExtResource("16_board")
+
+[node name="SolidBody" type="StaticBody2D" parent="InfoBoardInteractable" unique_id=245072685]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InfoBoardInteractable/SolidBody" unique_id=245072785]
+shape = SubResource("RectangleShape2D_board_body")
 
 [node name="Label" type="Label" parent="InfoBoardInteractable" unique_id=245072595]
 offset_left = -40.0
@@ -310,17 +383,35 @@ horizontal_alignment = 1
 position = Vector2(220, 220)
 prompt_text = "Press E to play Slots"
 
+[node name="CollisionShape2D" parent="SlotMachine2" index="0"]
+shape = SubResource("RectangleShape2D_iou73")
+
 [node name="Sprite2D" type="Sprite2D" parent="SlotMachine2" unique_id=245072586]
 scale = Vector2(0.45, 0.45)
 texture = ExtResource("12_slot")
+
+[node name="SolidBody" type="StaticBody2D" parent="SlotMachine2" unique_id=245072686]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SlotMachine2/SolidBody" unique_id=245072786]
+position = Vector2(0, 8)
+shape = SubResource("RectangleShape2D_slot_body")
 
 [node name="SlotMachine3" parent="." unique_id=1584717065 instance=ExtResource("4_v4j2u")]
 position = Vector2(420, 220)
 prompt_text = "Press E to play Slots"
 
+[node name="CollisionShape2D" parent="SlotMachine3" index="0"]
+shape = SubResource("RectangleShape2D_iou73")
+
 [node name="Sprite2D" type="Sprite2D" parent="SlotMachine3" unique_id=245072587]
 scale = Vector2(0.45, 0.45)
 texture = ExtResource("12_slot")
+
+[node name="SolidBody" type="StaticBody2D" parent="SlotMachine3" unique_id=245072687]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SlotMachine3/SolidBody" unique_id=245072787]
+position = Vector2(0, 8)
+shape = SubResource("RectangleShape2D_slot_body")
 
 [node name="DecorProps" type="Node2D" parent="." unique_id=1900400001]
 y_sort_enabled = true
@@ -340,77 +431,28 @@ position = Vector2(1848, 380)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("17_stanchion")
 
-[node name="Stool1" type="Sprite2D" parent="DecorProps" unique_id=1900400005]
-position = Vector2(220, 272)
-scale = Vector2(0.45, 0.45)
-texture = ExtResource("19_stool")
+[node name="ReceptionDesk" type="StaticBody2D" parent="DecorProps" unique_id=1900400020]
+position = Vector2(240, 654)
 
-[node name="Stool2" type="Sprite2D" parent="DecorProps" unique_id=1900400006]
-position = Vector2(320, 272)
-scale = Vector2(0.45, 0.45)
-texture = ExtResource("19_stool")
+[node name="Sprite2D" type="Sprite2D" parent="DecorProps/ReceptionDesk" unique_id=1900400021]
+scale = Vector2(1.6, 1.0)
+texture = ExtResource("13_desk")
 
-[node name="Stool3" type="Sprite2D" parent="DecorProps" unique_id=1900400007]
-position = Vector2(420, 272)
-scale = Vector2(0.45, 0.45)
-texture = ExtResource("19_stool")
-
-[node name="VipStool" type="Sprite2D" parent="DecorProps" unique_id=1900400008]
-position = Vector2(1546, 252)
-scale = Vector2(0.45, 0.45)
-texture = ExtResource("19_stool")
-
-[node name="LobbyBench1" type="Sprite2D" parent="DecorProps" unique_id=1900400009]
-position = Vector2(520, 680)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("20_bench")
-
-[node name="LobbyBench2" type="Sprite2D" parent="DecorProps" unique_id=1900400010]
-position = Vector2(520, 860)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("20_bench")
-
-[node name="VendingLeft" type="Sprite2D" parent="DecorProps" unique_id=1900400011]
-position = Vector2(840, 920)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("15_arc")
-
-[node name="VendingRight" type="Sprite2D" parent="DecorProps" unique_id=1900400012]
-position = Vector2(1740, 920)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("15_arc")
-
-[node name="Lamp1" type="Sprite2D" parent="DecorProps" unique_id=1900400013]
-position = Vector2(100, 560)
-scale = Vector2(0.4, 0.4)
-texture = ExtResource("21_lamp")
-
-[node name="Lamp2" type="Sprite2D" parent="DecorProps" unique_id=1900400014]
-position = Vector2(620, 560)
-scale = Vector2(0.4, 0.4)
-texture = ExtResource("21_lamp")
-
-[node name="VipLamp1" type="Sprite2D" parent="DecorProps" unique_id=1900400015]
-position = Vector2(1280, 120)
-scale = Vector2(0.4, 0.4)
-texture = ExtResource("21_lamp")
-
-[node name="VipLamp2" type="Sprite2D" parent="DecorProps" unique_id=1900400016]
-position = Vector2(1820, 120)
-scale = Vector2(0.4, 0.4)
-texture = ExtResource("21_lamp")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DecorProps/ReceptionDesk" unique_id=1900400022]
+shape = SubResource("RectangleShape2D_table_body")
 
 [node name="NPCs" type="Node2D" parent="." unique_id=1900200001]
+y_sort_enabled = true
 
 [node name="BlackjackDealer" parent="NPCs" unique_id=1900200002 instance=ExtResource("7_npc")]
-position = Vector2(1080, 540)
+position = Vector2(1080, 524)
 is_dealer = true
 npc_color = Color(1, 0.95, 0.85, 1)
 custom_frames = ExtResource("9_dealer")
 dialogue_lines = Array[String](["Welcome to Blackjack! 21 pays big.", "Dealer stands on 17."])
 
 [node name="RouletteDealer" parent="NPCs" unique_id=1900200003 instance=ExtResource("7_npc")]
-position = Vector2(1480, 540)
+position = Vector2(1480, 514)
 is_dealer = true
 npc_color = Color(1, 0.95, 0.85, 1)
 custom_frames = ExtResource("9_dealer")
@@ -424,7 +466,7 @@ custom_frames = ExtResource("10_pf")
 dialogue_lines = Array[String](["Welcome to CASINC!", "Press Tab or P anytime to open your phone.", "Claim +200 CHP daily in your Wallet app!"])
 
 [node name="Patron1" parent="NPCs" unique_id=1900200005 instance=ExtResource("7_npc")]
-position = Vector2(460, 260)
+position = Vector2(490, 290)
 npc_color = Color(1, 1, 1, 1)
 custom_frames = ExtResource("11_pm")
 
@@ -440,4 +482,30 @@ custom_frames = ExtResource("11_pm")
 
 [node name="Patron4" parent="NPCs" unique_id=1900200008 instance=ExtResource("7_npc")]
 position = Vector2(1280, 900)
-npc_color = Color(0.95, 0.55, 0.3, 1)
+npc_color = Color(1, 1, 1, 1)
+custom_frames = ExtResource("10_pf")
+
+[node name="Patron5" parent="NPCs" unique_id=1900200009 instance=ExtResource("7_npc")]
+position = Vector2(180, 340)
+npc_color = Color(1, 1, 1, 1)
+custom_frames = ExtResource("10_pf")
+
+[node name="Patron6" parent="NPCs" unique_id=1900200010 instance=ExtResource("7_npc")]
+position = Vector2(880, 420)
+npc_color = Color(1, 1, 1, 1)
+custom_frames = ExtResource("11_pm")
+
+[node name="Patron7" parent="NPCs" unique_id=1900200011 instance=ExtResource("7_npc")]
+position = Vector2(920, 660)
+npc_color = Color(1, 1, 1, 1)
+custom_frames = ExtResource("9_dealer")
+
+[node name="Patron8" parent="NPCs" unique_id=1900200012 instance=ExtResource("7_npc")]
+position = Vector2(1660, 700)
+npc_color = Color(1, 1, 1, 1)
+custom_frames = ExtResource("11_pm")
+
+[node name="Patron9" parent="NPCs" unique_id=1900200013 instance=ExtResource("7_npc")]
+position = Vector2(460, 920)
+npc_color = Color(1, 1, 1, 1)
+custom_frames = ExtResource("10_pf")

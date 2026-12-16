@@ -15,8 +15,10 @@ extends CharacterBody2D
 
 var _move_dir: Vector2 = Vector2.ZERO
 var _timer: float = 0
+var _home_pos: Vector2 = Vector2.ZERO
 
 func _ready() -> void:
+	_home_pos = global_position
 	if custom_frames:
 		visual.sprite_frames = custom_frames
 	visual.modulate = npc_color
@@ -38,7 +40,9 @@ func _physics_process(delta: float) -> void:
 
 func _pick_next_move() -> void:
 	_timer = randf_range(1.5, 3.0)
-	if randf() < 0.4:
+	if global_position.distance_to(_home_pos) > 120.0:
+		_move_dir = (_home_pos - global_position).normalized()
+	elif randf() < 0.4:
 		_move_dir = Vector2.ZERO
 	else:
 		_move_dir = Vector2(randf_range(-1, 1), randf_range(-1, 1)).normalized()
