@@ -42,13 +42,13 @@ func _ready() -> void:
 	info_board_interactable.interacted.connect(_on_info_board_interacted)
 	player.interactable_entered.connect(_on_interactable_entered)
 	player.interactable_exited.connect(_on_interactable_exited)
+	_setup_hud()
 	_last_balance = EconomyManager.balance
 	_on_balance_changed(EconomyManager.balance)
 	EconomyManager.balance_changed.connect(_on_balance_changed)
-	_setup_hud()
 	ProgressionManager.updated.connect(_updated_hud)
-	ProgressionManager.leveled_up.connect(func(lv): _show_toast("LEVEL UP! You are now Lv. %d!" % lv))
-	ProgressionManager.achievement_unlocked.connect(func(t): _show_toast("Achievement: %s" % t))
+	ProgressionManager.leveled_up.connect(_on_leveled_up)
+	ProgressionManager.achievement_unlocked.connect(_on_achievement_unlocked)
 	_updated_hud()
 	
 func _on_interactable_interacted() -> void:
@@ -104,7 +104,7 @@ var is_game_open: bool = false
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
-		if is_game_open and is_instance_valid(_active_game):
+		if is_game_open and is_instance_valid(_active_game) and not _active_game.close_button.disabled:
 			_active_game._on_close_pressed()
 			return
 		if smartphone.visible:
@@ -114,35 +114,35 @@ func _unhandled_input(event: InputEvent) -> void:
 		smartphone.toggle()
 
 func _build_map() -> void:
-	for x in range(60):
-		for y in range(34):
+	for x in range(44):
+		for y in range(26):
 			floor_layer.set_cell(Vector2i(x, y), 1, Vector2i(10, 10))
 
-	_fill_carpet(Rect2i(2, 3, 19, 12), Vector2i(0, 2))  
-	_fill_carpet(Rect2i(2, 17, 19, 15), Vector2i(0, 2))  
-	_fill_carpet(Rect2i(23, 14, 35, 10), Vector2i(5, 2)) 
-	_fill_carpet(Rect2i(23, 26, 35, 6), Vector2i(5, 6))  
-	_fill_carpet(Rect2i(39, 3, 19, 9), Vector2i(0, 6))  
+	_fill_carpet(Rect2i(2, 3, 14, 10), Vector2i(0, 2))
+	_fill_carpet(Rect2i(2, 15, 14, 9), Vector2i(0, 2))
+	_fill_carpet(Rect2i(18, 11, 24, 6), Vector2i(5, 2))
+	_fill_carpet(Rect2i(18, 19, 24, 5), Vector2i(5, 6))
+	_fill_carpet(Rect2i(29, 3, 13, 6), Vector2i(0, 6))
 
-	for x in range(60):
-		var col := 9 if x < 38 else 11
+	for x in range(44):
+		var col := 9 if x < 28 else 11
 		wall_layer.set_cell(Vector2i(x, 0), 1, Vector2i(col, 0))
 		wall_layer.set_cell(Vector2i(x, 1), 1, Vector2i(col, 1))
 		wall_layer.set_cell(Vector2i(x, 2), 1, Vector2i(col, 2))
-		wall_layer.set_cell(Vector2i(x, 33), 1, Vector2i(9, 2))
+		wall_layer.set_cell(Vector2i(x, 25), 1, Vector2i(9, 2))
 
-	for y in range(34):
+	for y in range(26):
 		wall_layer.set_cell(Vector2i(0, y), 1, Vector2i(9, 2))
-		wall_layer.set_cell(Vector2i(59, y), 1, Vector2i(11 if y < 12 else 9, 2))
-	for y in range(3, 12):
-		wall_layer.set_cell(Vector2i(38, y), 1, Vector2i(11, 2))
+		wall_layer.set_cell(Vector2i(43, y), 1, Vector2i(11 if y < 9 else 9, 2))
+	for y in range(3, 9):
+		wall_layer.set_cell(Vector2i(28, y), 1, Vector2i(11, 2))
 
 	for dx in [0, 1]:
 		for dy in [0, 1]:
-			decor_layer.set_cell(Vector2i(10 + dx, 1 + dy), 2, Vector2i(3 + dx, 2 + dy)) # Stained glass entrance
-			decor_layer.set_cell(Vector2i(48 + dx, 1 + dy), 2, Vector2i(3 + dx, dy))     # VIP wood door
+			decor_layer.set_cell(Vector2i(8 + dx, 1 + dy), 2, Vector2i(3 + dx, 2 + dy)) # Stained glass entrance
+			decor_layer.set_cell(Vector2i(35 + dx, 1 + dy), 2, Vector2i(3 + dx, dy))     # VIP wood door
 
-	var poster_xs := [4, 7, 15, 20, 26, 31, 42, 53]
+	var poster_xs := [3, 6, 12, 16, 20, 25, 31, 40]
 	for i in range(poster_xs.size()):
 		decor_layer.set_cell(Vector2i(poster_xs[i], 1), 3, Vector2i(i % 5, i / 5))
 
@@ -201,7 +201,7 @@ func _setup_hud() -> void:
 	
 func _updated_hud() -> void:
 	var streak_text := " | Streak: %d" % ProgressionManager.win_streak if ProgressionManager.win_streak > 0 else ""
-	_hud_level_label.text = "Lv. %d (%d/%d XP)%s" % [ProgressionManager.level, ProgressionManager.xp, ProgressionManager.xp_needed(), streak_textq]
+	_hud_level_label.text = "Lv. %d (%d/%d XP)%s" % [ProgressionManager.level, ProgressionManager.xp, ProgressionManager.xp_needed(), streak_text]
 	_hud_xp_bar.max_value = ProgressionManager.xp_needed()
 	_hud_xp_bar.value = ProgressionManager.xp
 	
@@ -216,6 +216,12 @@ func _updated_hud() -> void:
 		if m[1] and not (m[0] in ProgressionManager.claimed_missions):
 			has_reward = true
 	_hud_phone_hint.text = "[i] Reward ready in phone (Tab/P)" if has_reward else "Phone: Tab / P"
+
+func _on_leveled_up(lv: int) -> void:
+	_show_toast("LEVEL UP! You are now Lv. %d!" % lv)
+
+func _on_achievement_unlocked(title: String) -> void:
+	_show_toast("Achievement: %s" % title)
 
 func _show_toast(msg: String) -> void:
 	_toast_label.text = msg

@@ -6,7 +6,10 @@ extends VBoxContainer
 
 func _ready() -> void:
 	daily_button.pressed.connect(_on_daily_pressed)
-	EconomyManager.balance_changed.connect(func(_b): _refresh())
+	EconomyManager.balance_changed.connect(_on_balance_changed)
+	_refresh()
+
+func _on_balance_changed(_b: int) -> void:
 	_refresh()
 
 func _refresh() -> void:

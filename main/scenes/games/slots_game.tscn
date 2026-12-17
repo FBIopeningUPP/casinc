@@ -30,9 +30,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -260.0
-offset_top = -220.0
+offset_top = -235.0
 offset_right = 260.0
-offset_bottom = 220.0
+offset_bottom = 235.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.14, 0.07, 0.12, 1)
@@ -54,12 +54,13 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 12.0
-offset_top = 12.0
-offset_right = -12.0
-offset_bottom = -12.0
+offset_left = 16.0
+offset_top = 14.0
+offset_right = -16.0
+offset_bottom = -14.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/separation = 8
 
 [node name="TitleLabel" type="Label" parent="ColorRect/VBoxContainer" unique_id=113899286]
 layout_mode = 2
@@ -127,7 +128,9 @@ expand_mode = 1
 
 [node name="ResultLabel" type="Label" parent="ColorRect/VBoxContainer" unique_id=888635741]
 layout_mode = 2
+theme_override_font_sizes/font_size = 18
 text = "Bet: 50 CHP"
+horizontal_alignment = 1
 
 [node name="SpinButton" type="Button" parent="ColorRect/VBoxContainer" unique_id=1016088703]
 layout_mode = 2

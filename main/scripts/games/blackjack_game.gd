@@ -2,7 +2,8 @@ extends Control
 
 signal closed
 
-const BET_AMOUNT: int = 50
+const BET_OPTIONS: Array[int] = [10, 50, 100, 250]
+var bet_amount: int = 50
 const CARD_BACK: Texture2D = preload("res://assets/games/cards/card_pngs/card_backs/card_back_1.png")
 const SUITS: Array[String] = ["clubs", "diamonds", "hearts", "spades"]
 const RANKS: Array[String] = ["2", "3", "4", "5", "6", "7", "8", "9", "10", "jack", "queen", "king", "ace"]
@@ -27,7 +28,35 @@ func _ready() -> void:
 	hit_button.pressed.connect(_on_hit_pressed)
 	stand_button.pressed.connect(_on_stand_pressed)
 	close_button.pressed.connect(_on_close_pressed)
+	deal_button.modulate = Color(1.0, 0.92, 0.55)
+	close_button.modulate = Color(0.82, 0.82, 0.88, 0.9)
+	_add_bet_bar()
 	_set_round_active(false)
+
+func _add_bet_bar() -> void:
+	var row := HBoxContainer.new()
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation", 8)
+	var btns: Array[Button] = []
+	var refresh := func():
+		for i in range(BET_OPTIONS.size()):
+			btns[i].modulate = Color(1.2, 0.95, 0.35) if BET_OPTIONS[i] == bet_amount else Color.WHITE
+	for amt in BET_OPTIONS:
+		var b := Button.new()
+		b.text = "%d CHP" % amt
+		b.pressed.connect(func():
+			if not in_round:
+				bet_amount = amt
+				deal_button.text = "Deal (%d)" % bet_amount
+				result_label.text = "Bet: %d CHP" % bet_amount
+				AudioManager.play("click")
+				refresh.call()
+		)
+		btns.append(b)
+		row.add_child(b)
+	refresh.call()
+	$ColorRect/VBoxContainer.add_child(row)
+	$ColorRect/VBoxContainer.move_child(row, 4)
 
 
 func _draw_card() -> Dictionary:
@@ -81,7 +110,7 @@ func _update_labels(hide_dealer: bool) -> void:
 
 
 func _on_deal_pressed() -> void:
-	if not EconomyManager.spend_chips(BET_AMOUNT):
+	if not EconomyManager.spend_chips(bet_amount):
 		result_label.text = "Not enough CHP!"
 		return
 	player_hand = [_draw_card(), _draw_card()]
@@ -100,6 +129,8 @@ func _on_hit_pressed() -> void:
 		_set_round_active(false)
 		_update_labels(false)
 		result_label.text = "Bust! You lose."
+		AudioManager.play("lose")
+		ProgressionManager.reset_streak()
 
 
 func _on_stand_pressed() -> void:
@@ -111,13 +142,15 @@ func _on_stand_pressed() -> void:
 	var p := _hand_value(player_hand)
 	var d := _hand_value(dealer_hand)
 	if d > 21 or p > d:
-		EconomyManager.add_chips(BET_AMOUNT * 2)
-		result_label.text = "You win! +%d CHP" % (BET_AMOUNT * 2)
+		EconomyManager.add_chips(bet_amount * 2)
+		result_label.text = "You win! +%d CHP" % (bet_amount * 2)
 	elif p == d:
-		EconomyManager.add_chips(BET_AMOUNT)
-		result_label.text = "Push! +%d CHP" % BET_AMOUNT
+		EconomyManager.add_chips(bet_amount)
+		result_label.text = "Push! +%d CHP" % bet_amount
 	else:
 		result_label.text = "Dealer wins!"
+		AudioManager.play("lose")
+		ProgressionManager.reset_streak()
 
 
 func _on_close_pressed() -> void:

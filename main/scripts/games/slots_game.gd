@@ -26,6 +26,8 @@ const SYMBOL_TEXTURES: Dictionary = {
 func _ready() -> void:
 	spin_button.pressed.connect(_on_spin_pressed)
 	close_button.pressed.connect(_on_close_pressed)
+	spin_button.modulate = Color(1.0, 0.92, 0.55)
+	close_button.modulate = Color(0.82, 0.82, 0.88, 0.9)
 
 func set_stakes(bet: int, jackpot: int, pair: int, title: String = "VIP SLOTS") -> void:
 	bet_amount = bet

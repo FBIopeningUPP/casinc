@@ -19,10 +19,13 @@ func _ready() -> void:
 
 	convert_button.pressed.connect(_convert)
 	MarketData.rates_updated.connect(_on_rates_updated)
-	MarketData.request_failed.connect(func(msg): result_label.text = msg)
+	MarketData.request_failed.connect(_on_request_failed)
 	
 	result_label.text = "Loading rates"
 	MarketData.fetch_rates()
+
+func _on_request_failed(msg: String) -> void:
+	result_label.text = msg
 	
 func _on_rates_updated(new_rates: Dictionary) -> void:
 	rates = new_rates

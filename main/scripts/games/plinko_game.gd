@@ -13,6 +13,8 @@ const PAYOUTS: Array[int] = [150, 75, 25, 10, 25, 75, 150]
 func _ready() -> void:
 	drop_button.pressed.connect(_on_drop_pressed)
 	close_button.pressed.connect(_on_close_pressed)
+	drop_button.modulate = Color(1.0, 0.92, 0.55)
+	close_button.modulate = Color(0.82, 0.82, 0.88, 0.9)
 	_build_walls()
 	_build_pegs()
 	_build_buckets()
@@ -51,6 +53,7 @@ func _build_pegs() -> void:
 			var dot := ColorRect.new()
 			dot.size = Vector2(8, 8)
 			dot.position = Vector2(-4, -4)
+			dot.color = Color(0.95, 0.85, 0.45, 1)
 			peg.add_child(dot)
 			
 			board.add_child(peg) 
@@ -88,7 +91,7 @@ func _build_buckets() -> void:
 		lbl.position = Vector2(-21, -12)
 		lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		lbl.add_theme_font_size_override("font_size", 18)
+		lbl.add_theme_font_size_override("font_size", 16)
 		bucket.add_child(lbl)
 		bucket.body_entered.connect(_on_bucket_entered.bind(payout))
 		board.add_child(bucket)
@@ -111,6 +114,8 @@ func _build_buckets() -> void:
 func _on_bucket_entered(body: Node2D, payout: int) -> void:
 	body.queue_free()
 	EconomyManager.add_chips(payout)
+	if payout >= 150:
+		AudioManager.play("jackpot")
 	result_label.text = "Won +%d CHP!" % payout
 
 func _on_drop_pressed() -> void:

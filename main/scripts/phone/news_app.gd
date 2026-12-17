@@ -37,7 +37,7 @@ func _on_news_completed(result: int, code: int, _headers: PackedStringArray, bod
 	else:
 		items.append("(Could not load market news)")
 	_show_items(items)
-func _show_items(items: Array[String]) -> void:
+func _show_items(items: Array) -> void:
 	for child in news_list.get_children():
 		child.queue_free()
 	for text in items:

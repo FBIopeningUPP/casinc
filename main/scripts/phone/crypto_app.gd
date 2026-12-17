@@ -7,9 +7,12 @@ extends VBoxContainer
 func _ready() -> void:
 	refresh_button.pressed.connect(_on_refresh_pressed)
 	MarketData.crypto_updated.connect(_on_crypto_updated)
-	MarketData.request_failed.connect(func(msg): status_label.text = msg)
+	MarketData.request_failed.connect(_on_request_failed)
 	status_label.text = "Loading Prices"
 	MarketData.fetch_crypto()
+
+func _on_request_failed(msg: String) -> void:
+	status_label.text = msg
 
 func _on_refresh_pressed() -> void:
 	status_label.text = "Refreshing..."
