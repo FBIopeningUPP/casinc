@@ -76,6 +76,8 @@ func _on_spin_pressed() -> void:
 		result_label.text = "NICE! +%d CHP" % pair_payout
 	else:
 		result_label.text = "TRY AGAIN LAWL"
+		AudioManager.play("lose")
+		ProgressionManager.reset_streak()
 
 func _bounce(node: Control) -> void:
 	node.pivot_offset = node.size / 2

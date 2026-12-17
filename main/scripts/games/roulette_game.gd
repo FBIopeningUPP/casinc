@@ -59,6 +59,8 @@ func _spin(choice: String) -> void:
 		result_label.text = "You win! +%d CHP" % (bet_amount * 2)
 	else:
 		result_label.text = "You lose!"
+		AudioManager.play("lose")
+		ProgressionManager.reset_streak()
 
 func _on_close_pressed() -> void:
 	closed.emit()

@@ -29,7 +29,7 @@ func _add_bet_bar() -> void:
 		)
 		row.add_child(b)
 	$ColorRect/VBoxContainer.add_child(row)
-	$ColorRect/VboxContainer.move_child(row, 2)
+	$ColorRect/VBoxContainer.move_child(row, 2)
 
 func _roll(choice: String) -> void:
 	if not EconomyManager.spend_chips(bet_amount):
@@ -46,6 +46,8 @@ func _roll(choice: String) -> void:
 		result_label.text = "You win! +%d CHP" % (bet_amount * 2)
 	else:
 		result_label.text = "You lose!"
+		AudioManager.play("lose")
+		ProgressionManager.reset_streak()
 	
 func _on_close_pressed() -> void:
 	closed.emit()

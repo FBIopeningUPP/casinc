@@ -10,7 +10,7 @@ var wins_count: int = 0
 var total_won: int = 0
 var achievements: Array[String] = []
 var claimed_missions: Array[String] = []
-
+var win_streak: int = 0
 func xp_needed() -> int:
 	return level * 100
 
@@ -36,6 +36,14 @@ func record_win(amount: int) -> void:
 	if EconomyManager.balance >= 1500:
 		_unlock("HIGH ROLLER 1500 +CHP")
 	add_xp(25)
+	win_streak += 1
+	if win_streak >= 3:
+		_unlock("hot streak (3wins)")
+
+func reset_streak() -> void:
+	if win_streak > 0:
+		win_streak = 0
+		updated.emit()
 
 func claim_mission(mission_id: String, reward_chp: int, reward_xp: int) -> bool:
 	if mission_id in claimed_missions:

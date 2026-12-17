@@ -11,19 +11,28 @@ func _ready() -> void:
 
 func _refresh() -> void:
 	balance_label.text = "Balance: %d CHP" % EconomyManager.balance
-	daily_button.disabled = EconomyManager.daily_claimed
-	if EconomyManager.daily_claimed:
+	if not EconomyManager.daily_claimed:
+		daily_button.disabled = false
+		daily_button.text = "Claim Daily (+200 CHP)"
+	elif EconomyManager.can_claim_bailout():
+		daily_button.disabled = false
+		daily_button.text = "Bailout (+100 CHP)"
+	else:
+		daily_button.disabled = true
 		daily_button.text = "Daily Claimed"
 	
 	for child in history_list.get_children():
 		child.queue_free()
 	
 	for entry in EconomyManager.transactions:
-		var ibl := Label.new()
-		ibl.text = entry
-		ibl.add_theme_font_size_override("font_size", 20)
-		history_list.add_child(ibl)
+		var lbl := Label.new()
+		lbl.text = entry
+		lbl.add_theme_font_size_override("font_size", 20)
+		history_list.add_child(lbl)
 	
 func _on_daily_pressed() -> void:
-	EconomyManager.claim_daily()
+	if not EconomyManager.daily_claimed:
+		EconomyManager.claim_daily()
+	elif EconomyManager.can_claim_bailout():
+		EconomyManager.claim_bailout()
 	_refresh()

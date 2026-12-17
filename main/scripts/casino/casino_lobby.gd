@@ -27,6 +27,7 @@ var _hud_level_label: Label
 var _hud_xp_bar: ProgressBar
 var _toast_label: Label
 var _last_balance: int = 0
+var _hud_phone_hint: Label
 
 func _ready() -> void:
 	_build_map()
@@ -66,6 +67,7 @@ func _on_balance_changed(new_balance: int) -> void:
 	_last_balance = new_balance
 	if diff != 0:
 		_spawn_chip_popup(diff)
+	_updated_hud()
 
 func _spawn_chip_popup(diff: int) -> void:
 	var pop := Label.new()
@@ -76,7 +78,7 @@ func _spawn_chip_popup(diff: int) -> void:
 	ui_layer.add_child(pop)
 	var tw := create_tween().set_parallel(true)
 	tw.tween_property(pop, "position:y", pop.position.y  - 35, 0.8)
-	tw.tween_property(pop, "modulate:a", 0, 0)
+	tw.tween_property(pop, "modulate:a", 0, 0.8)
 	tw.chain().tween_callback(pop.queue_free)
 
 func _on_blackjack_interacted() -> void:
@@ -183,6 +185,10 @@ func _setup_hud() -> void:
 	_hud_xp_bar.show_percentage = false
 	box.add_child(_hud_level_label)
 	box.add_child(_hud_xp_bar)
+	_hud_phone_hint = Label.new()
+	_hud_phone_hint.add_theme_font_size_override("font_size", 18)
+	_hud_phone_hint.modulate = Color(1, 0.85, 0.2)
+	box.add_child(_hud_phone_hint)
 	ui_layer.add_child(box)
 	
 	_toast_label = Label.new()
@@ -194,9 +200,22 @@ func _setup_hud() -> void:
 	ui_layer.add_child(_toast_label)
 	
 func _updated_hud() -> void:
-	_hud_level_label.text = "Lv. %d (%d/%d XP)" % [ProgressionManager.level, ProgressionManager.xp, ProgressionManager.xp_needed()]
+	var streak_text := " | Streak: %d" % ProgressionManager.win_streak if ProgressionManager.win_streak > 0 else ""
+	_hud_level_label.text = "Lv. %d (%d/%d XP)%s" % [ProgressionManager.level, ProgressionManager.xp, ProgressionManager.xp_needed(), streak_textq]
 	_hud_xp_bar.max_value = ProgressionManager.xp_needed()
 	_hud_xp_bar.value = ProgressionManager.xp
+	
+	var has_reward := (not EconomyManager.daily_claimed) or EconomyManager.can_claim_bailout()
+	var mission_checks := [
+		["play_5", ProgressionManager.games_played >= 5],
+		["win_2", ProgressionManager.wins_count >= 2],
+		["play_25", ProgressionManager.games_played >= 25],
+		["win_1000", ProgressionManager.total_won >= 1000],
+	]
+	for m in mission_checks:
+		if m[1] and not (m[0] in ProgressionManager.claimed_missions):
+			has_reward = true
+	_hud_phone_hint.text = "[i] Reward ready in phone (Tab/P)" if has_reward else "Phone: Tab / P"
 
 func _show_toast(msg: String) -> void:
 	_toast_label.text = msg

@@ -34,6 +34,15 @@ func claim_daily() -> bool:
 	daily_claimed = true
 	add_chips(200, "Daily Reward")
 	return true
+	
+func can_claim_bailout() -> bool:
+	return balance < 10 and daily_claimed
+
+func claim_bailout() -> bool:
+	if not can_claim_bailout():
+		return false
+	add_chips(100, "Emergency Bailout")
+	return true
 
 func _log_tx(entry: String) -> void:
 	transactions.push_front(entry)
