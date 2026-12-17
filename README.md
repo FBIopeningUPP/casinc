@@ -1,6 +1,6 @@
 # casinc 🎰
 
-a top down 2d casino game made in godot 4 where u walk around the floor, play minigames, level up to unlock the vip room, and mess around with an in-game phone.
+a top down 2d casino game made in godot 4 where u walk around the floor, play minigames, level up to unlock the vip room, and mess around with an in-game phone..
 
 ![game](image.png)
 
