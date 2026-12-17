@@ -26,14 +26,14 @@ cd casinc/main
 5. Press the "Play" button in the top right to run the game!
 
 ## Credits & Third-Party Assets
-- **Pixel Art Dice:** Snoblin
-- **Big 32x32 Tileset:** PxlDev, Team Melon, Kaparoinen
-- **FREE Pixel Playing Cards:** art_bickles
-- **Character Animation Asset Pack:** Mucho Pixels
-- **UI User Interface Pack - Retro Casino Jackpot:** ToffeeCraft
-- **Modern Japan Casino RPG Tileset:** nehibikilabo
+- **Pixel Art Dice:** [Snoblin](https://snoblin.itch.io/pixel-art-dice)
+- **Big 32x32 Tileset:** [PxlDev, Team Melon, Kaparoinen](https://pxldev.itch.io/big-32x32-tileset)
+- **FREE Pixel Playing Cards:** [art_bickles](https://art-bickles.itch.io/playing-cards)
+- **Character Animation Asset Pack:** [Mucho Pixels](https://muchopixels.itch.io/character-animation-asset-pack)
+- **UI User Interface Pack - Retro Casino Jackpot:** [ToffeeCraft](https://toffeecraft.itch.io/ui-user-interface-pack-retro-casino-jackpot)
+- **Modern Japan Casino RPG Tileset:** [nehibikilabo](https://nehibikilabo.itch.io/free-modern-japan-casino-rpg-tileset-starter)
 - **Font:** EB Garamond (SIL Open Font License)
-
+  
 ## AI Usage Declaration
 I used AI to help me with:
 - fixing bugs and broken Godot scenes
